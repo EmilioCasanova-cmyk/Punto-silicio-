@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punto Silicio La Cruz | Taller Técnico & Estudio Web</title>
+
+  <!-- Google Fonts: Oswald, Roboto Condensed, Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:wght@600;700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blueprint: {
+              DEFAULT: '#1B4D89',
+              dark: '#102A43',
+              ink: '#0F294A',
+              light: '#2A6BB5',
+            },
+            accent: {
+              yellow: '#FFD200',
+              yellowHover: '#F5C400',
+              mint: '#29A383',
+              mintDark: '#1E7E65',
+              card: '#E8EEF5',
+            }
+          },
+          fontFamily: {
+            oswald: ['Oswald', 'sans-serif'],
+            roboto: ['Roboto Condensed', 'sans-serif'],
+            fredoka: ['Fredoka', 'sans-serif'],
+          },
+          boxShadow: {
+            'blueprint': '6px 6px 0px #0F294A',
+            'blueprint-sm': '4px 4px 0px #0F294A',
+            'blueprint-yellow': '6px 6px 0px #FFD200',
+            'blueprint-mint': '6px 6px 0px #29A383',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Librerías JS vía CDN: GSAP + ScrollTrigger, tsParticles, Vanilla-Tilt, Lucide -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Patrón de cuadrícula técnica Blueprint (mayor 100px y menor 20px) */
+    body {
+      background-color: #1B4D89;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+        linear-gradient(to right, rgba(173, 216, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(173, 216, 255, 0.05) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      background-position: -1px -1px;
+      color: #FFFFFF;
+      font-family: 'Roboto Condensed', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Bordes técnicos e ilustrados */
+    .bp-card {
+      border: 3px solid #0F294A;
+      border-radius: 18px;
+      box-shadow: 6px 6px 0px #0F294A;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bp-card:hover {
+      box-shadow: 8px 8px 0px #0F294A;
+    }
+
+    .bp-btn {
+      border: 3px solid #0F294A;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0px #0F294A;
+      transition: all 0.18s ease;
+    }
+
+    .bp-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #0F294A;
+    }
+
+    .bp-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #0F294A;
+    }
+
+    /* Contenedor de partículas de silicio detrás del contenido */
+    #tsparticles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Marcas de registro técnico en esquinas */
+    .blueprint-crosshair {
+      position: relative;
+    }
+    .blueprint-crosshair::before {
+      content: '+';
+      position: absolute;
+      top: -12px;
+      left: -10px;
+      font-family: monospace;
+      font-size: 16px;
+      color: rgba(255, 210, 0, 0.6);
+      pointer-events: none;
+    }
+
+    /* Animación sutil para trazos SVG */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Estilos de código en laboratorio */
+    .code-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent-yellow selection:text-blueprint-ink">
+
+  <!-- Red de nodos de silicio interactiva (tsParticles) -->
+  <div id="tsparticles"></div>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="sticky top-0 z-40 bg-blueprint-ink/95 backdrop-blur-md border-b-4 border-blueprint-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marca y Emblema -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <!-- Mini Emblema SVG Mascota -->
+        <div class="w-11 h-11 rounded-full bg-accent-yellow border-2 border-blueprint-ink flex items-center justify-center shadow-blueprint-sm overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 100 100" class="w-10 h-10" aria-label="Mascota Punto Silicio">
+            <circle cx="50" cy="50" r="46" fill="#1B4D89" stroke="#0F294A" stroke-width="4"/>
+            <!-- Orejas gato -->
+            <polygon points="26,44 31,20 46,35" fill="#7D8B99" stroke="#0F294A" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="74,44 69,20 54,35" fill="#7D8B99" stroke="#0F294A" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Cabeza -->
+            <ellipse cx="50" cy="56" rx="26" ry="22" fill="#94A3B8" stroke="#0F294A" stroke-width="3.5"/>
+            <!-- Gorra Amarilla -->
+            <path d="M32,37 Q50,24 68,37 Z" fill="#FFD200" stroke="#0F294A" stroke-width="3"/>
+            <rect x="30" y="35" width="44" height="6" rx="3" fill="#FFD200" stroke="#0F294A" stroke-width="3"/>
+            <!-- Ojos -->
+            <circle cx="41" cy="54" r="3.5" fill="#0F294A"/>
+            <circle cx="59" cy="54" r="3.5" fill="#0F294A"/>
+            <circle cx="42" cy="53" r="1.2" fill="#FFFFFF"/>
+            <circle cx="60" cy="53" r="1.2" fill="#FFFFFF"/>
+            <!-- Hocico -->
+            <polygon points="47,60 53,60 50,64" fill="#FFD200" stroke="#0F294A" stroke-width="2"/>
+            <path d="M44,66 Q50,70 56,66" fill="none" stroke="#0F294A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-oswald text-xl sm:text-2xl tracking-wide uppercase text-white block leading-none">
+            PUNTO <span class="text-accent-yellow">SILICIO</span>
+          </span>
+          <span class="font-fredoka text-xs text-accent-mint tracking-wider uppercase block">
+            La Cruz • Guanacaste
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-2 lg:gap-4 font-fredoka text-sm">
+        <button onclick="setActiveDivision('all', '#division-taller')" class="px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5">
+          <i data-lucide="wrench" class="w-4 h-4 text-accent-mint"></i> Taller Técnico
+        </button>
+        <button onclick="setActiveDivision('all', '#division-web')" class="px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5">
+          <i data-lucide="code-2" class="w-4 h-4 text-accent-yellow"></i> Estudio Web & HTML/CSS/JS
+        </button>
+        <a href="#diagnostico" class="px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5">
+          <i data-lucide="cpu" class="w-4 h-4 text-accent-mint"></i> Diagnóstico
+        </a>
+        <a href="#laboratorio-web" class="px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-accent-yellow"></i> Reparador Web
+        </a>
+      </nav>
+
+      <!-- Acciones Rápidas Header -->
+      <div class="flex items-center gap-2">
+        <button onclick="copyInstagram()" title="Copiar @punto.silicio.la.cruz" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blueprint text-white border-2 border-white/25 hover:border-accent-yellow font-fredoka text-xs transition">
+          <i data-lucide="instagram" class="w-4 h-4 text-accent-yellow"></i>
+          <span>@punto.silicio.la.cruz</span>
+        </button>
+        <button onclick="openContactModal('Consulta General')" class="bp-btn bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase tracking-wide px-4 py-2 text-sm sm:text-base flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>¡Contáctanos!</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO SECTION: Blueprint Técnico + Selector Dual -->
+    <section id="inicio" class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Columna Izquierda: Titulares y Propuesta Dual -->
+        <div class="lg:col-span-7 space-y-6 hero-animate">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-blueprint-ink/90 border-2 border-accent-mint px-4 py-1.5 rounded-full shadow-blueprint-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-mint animate-pulse"></span>
+            <span class="font-fredoka text-xs sm:text-sm text-white tracking-wide">
+              PLANO TÉCNICO OFICIAL • LA CRUZ, GUANACASTE, CR
+            </span>
+          </div>
+
+          <h1 class="font-oswald text-4xl sm:text-5xl lg:text-6xl uppercase leading-[1.05] tracking-tight text-white drop-shadow-[3px_3px_0px_#0F294A]">
+            SOPORTE TÉCNICO DE <span class="text-accent-yellow">HARDWARE</span> Y ESTUDIO DE <span class="text-accent-mint">DESARROLLO WEB</span>
+          </h1>
+
+          <p class="font-roboto text-lg sm:text-xl text-blue-100 max-w-2xl leading-relaxed">
+            En <strong class="text-white">Punto Silicio La Cruz</strong> combinamos precisión electrónica para el mantenimiento de laptops y computadoras con ingeniería web moderna para crear o reparar sitios en <span class="text-accent-yellow font-bold">HTML, CSS y JavaScript</span>.
+          </p>
+
+          <!-- SELECTOR INTERACTIVO DE DIVISIÓN -->
+          <div class="bg-blueprint-ink/95 border-3 border-blueprint-dark rounded-2xl p-3 sm:p-4 shadow-blueprint max-w-2xl">
+            <p class="font-fredoka text-xs uppercase tracking-wider text-blue-200 mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-4 h-4 text-accent-yellow"></i>
+              Selecciona el área que necesitas explorar:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="division-selector">
+              <button onclick="setActiveDivision('all')" data-mode="all" class="div-tab bp-btn bg-accent-yellow text-blueprint-ink font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                <span>Vista Completa</span>
+              </button>
+              <button onclick="setActiveDivision('taller')" data-mode="taller" class="div-tab bp-btn bg-white text-blueprint-ink font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="wrench" class="w-4 h-4 text-accent-mint"></i>
+                <span>1. Taller PC/Laptop</span>
+              </button>
+              <button onclick="setActiveDivision('web')" data-mode="web" class="div-tab bp-btn bg-white text-blueprint-ink font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="code-2" class="w-4 h-4 text-blueprint"></i>
+                <span>2. Estudio Web</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Métricas / Sellos de Confianza -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-2xl">
+            <div class="bg-blueprint-ink/80 border-2 border-white/20 rounded-xl p-3 flex items-center gap-3">
+              <div class="p-2 rounded-lg bg-accent-mint/20 text-accent-mint">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="font-oswald text-lg text-white block leading-none">DIAGNÓSTICO</span>
+                <span class="font-roboto text-xs text-blue-200">Preciso con multímetro</span>
+              </div>
+            </div>
+            <div class="bg-blueprint-ink/80 border-2 border-white/20 rounded-xl p-3 flex items-center gap-3">
+              <div class="p-2 rounded-lg bg-accent-yellow/20 text-accent-yellow">
+                <i data-lucide="file-code-2" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="font-oswald text-lg text-white block leading-none">REPARACIÓN WEB</span>
+                <span class="font-roboto text-xs text-blue-200">HTML5 • CSS3 • JS</span>
+              </div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 bg-blueprint-ink/80 border-2 border-white/20 rounded-xl p-3 flex items-center gap-3">
+              <div class="p-2 rounded-lg bg-accent-mint/20 text-accent-mint">
+                <i data-lucide="map-pin" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="font-oswald text-lg text-white block leading-none">LOCAL CR</span>
+                <span class="font-roboto text-xs text-blue-200">La Cruz, Guanacaste</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Emblema Oficial SVG Ilustrado de Punto Silicio -->
+        <div class="lg:col-span-5 flex justify-center hero-animate">
+          <div data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.15" class="bp-card bg-accent-card p-6 sm:p-8 max-w-md w-full text-blueprint-ink relative animate-float-slow">
+            <!-- Etiquetas de plano técnico -->
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-blueprint-ink text-accent-yellow font-fredoka text-xs px-3 py-1 rounded-full">
+                REV. 2026 • SILICIO-CR
+              </span>
+              <span class="bg-accent-mint text-white font-fredoka text-xs px-3 py-1 rounded-full border border-blueprint-ink">
+                @punto.silicio.la.cruz
+              </span>
+            </div>
+
+            <!-- SVG Emblema Mascota Gato Técnico con Gorra Amarilla, Laptop y Multímetro -->
+            <div class="my-2 flex justify-center">
+              <svg viewBox="0 0 340 310" class="w-full max-w-[300px] h-auto" role="img" aria-label="Emblema oficial de Punto Silicio La Cruz: gato técnico gris con gorra amarilla sosteniendo laptop y herramientas">
+                <!-- Círculo exterior blueprint -->
+                <circle cx="170" cy="150" r="134" fill="#1B4D89" stroke="#0F294A" stroke-width="6"/>
+                <circle cx="170" cy="150" r="120" fill="none" stroke="#FFD200" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+                <!-- Trazos de circuito decorativos internos -->
+                <path d="M62,130 H95 L108,115" fill="none" stroke="#29A383" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="108" cy="115" r="4" fill="#29A383"/>
+                <path d="M278,130 H245 L232,115" fill="none" stroke="#29A383" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="232" cy="115" r="4" fill="#29A383"/>
+
+                <!-- Cuerpo / Camiseta técnica Verde Menta -->
+                <path d="M105,245 C105,195 235,195 235,245 Z" fill="#29A383" stroke="#0F294A" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Detalle cuello camiseta -->
+                <path d="M148,203 L170,222 L192,203" fill="none" stroke="#0F294A" stroke-width="4" stroke-linejoin="round"/>
+
+                <!-- Orejas del gato técnico -->
+                <polygon points="106,128 116,66 152,102" fill="#7D8B99" stroke="#0F294A" stroke-width="5" stroke-linejoin="round"/>
+                <polygon points="116,118 122,82 142,102" fill="#E8EEF5"/>
+                <polygon points="234,128 224,66 188,102" fill="#7D8B99" stroke="#0F294A" stroke-width="5" stroke-linejoin="round"/>
+                <polygon points="224,118 218,82 198,102" fill="#E8EEF5"/>
+
+                <!-- Cabeza del gato -->
+                <ellipse cx="170" cy="146" rx="64" ry="52" fill="#94A3B8" stroke="#0F294A" stroke-width="5"/>
+                <!-- Pelaje mejillas -->
+                <path d="M106,146 L94,152 L108,160 L98,168 L114,172" fill="#94A3B8" stroke="#0F294A" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M234,146 L246,152 L232,160 L242,168 L226,172" fill="#94A3B8" stroke="#0F294A" stroke-width="4" stroke-linejoin="round"/>
+
+                <!-- Gorra Amarilla de Técnico -->
+                <path d="M122,104 C132,72 208,72 218,104 Z" fill="#FFD200" stroke="#0F294A" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Insignia chip en la gorra -->
+                <rect x="161" y="84" width="18" height="14" rx="3" fill="#1B4D89" stroke="#0F294A" stroke-width="2.5"/>
+                <circle cx="170" cy="91" r="2.5" fill="#29A383"/>
+                <!-- Visera de la gorra -->
+                <path d="M116,104 L232,104 C238,104 240,114 228,115 L116,115 C110,115 110,104 116,104 Z" fill="#F5C400" stroke="#0F294A" stroke-width="4.5"/>
+
+                <!-- Lentes / Ojos expresivos -->
+                <circle cx="147" cy="142" r="10" fill="#FFFFFF" stroke="#0F294A" stroke-width="3.5"/>
+                <circle cx="193" cy="142" r="10" fill="#FFFFFF" stroke="#0F294A" stroke-width="3.5"/>
+                <circle cx="149" cy="142" r="5.5" fill="#0F294A"/>
+                <circle cx="195" cy="142" r="5.5" fill="#0F294A"/>
+                <circle cx="151" cy="139" r="2" fill="#FFFFFF"/>
+                <circle cx="197" cy="139" r="2" fill="#FFFFFF"/>
+
+                <!-- Nariz y sonrisa -->
+                <polygon points="163,157 177,157 170,165" fill="#FFD200" stroke="#0F294A" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M155,171 Q170,181 185,171" fill="none" stroke="#0F294A" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Destornillador técnico sostenido a la izquierda -->
+                <g transform="translate(68, 175) rotate(-22)">
+                  <rect x="8" y="0" width="6" height="34" fill="#CBD5E1" stroke="#0F294A" stroke-width="3"/>
+                  <rect x="2" y="32" width="18" height="34" rx="6" fill="#FFD200" stroke="#0F294A" stroke-width="3.5"/>
+                </g>
+
+                <!-- Laptop Abierta frente al técnico -->
+                <rect x="115" y="196" width="110" height="66" rx="8" fill="#E8EEF5" stroke="#0F294A" stroke-width="5"/>
+                <!-- Pantalla / Tapa trasera con símbolo Silicio -->
+                <circle cx="170" cy="229" r="14" fill="#1B4D89" stroke="#0F294A" stroke-width="3"/>
+                <text x="170" y="234" text-anchor="middle" fill="#FFD200" font-family="Oswald, sans-serif" font-size="14" font-weight="bold">&lt;/&gt;</text>
+                <!-- Base laptop -->
+                <rect x="102" y="260" width="136" height="10" rx="5" fill="#94A3B8" stroke="#0F294A" stroke-width="4"/>
+
+                <!-- Cinta / Banner Inferior del Emblema -->
+                <rect x="42" y="268" width="256" height="34" rx="10" fill="#FFD200" stroke="#0F294A" stroke-width="4.5"/>
+                <text x="170" y="291" text-anchor="middle" fill="#0F294A" font-family="Oswald, sans-serif" font-size="18" font-weight="700" letter-spacing="1">
+                  PUNTO SILICIO • LA CRUZ
+                </text>
+              </svg>
+            </div>
+
+            <div class="bg-white border-2 border-blueprint-ink rounded-xl p-3 text-center">
+              <p class="font-fredoka text-sm text-blueprint-ink">
+                "Del silicio interno de tu PC al código limpio de tu página web."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIVISIÓN 1: SERVICIO DE MANTENIMIENTO Y REPARACIÓN (TALLER TÉCNICO)   -->
+    <!-- ===================================================================== -->
+    <section id="division-taller" class="division-block py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-white/15">
+      <!-- Encabezado División 1 -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-section">
+        <div>
+          <span class="inline-flex items-center gap-2 bg-accent-mint text-white font-fredoka text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-blueprint-ink shadow-blueprint-sm mb-3">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+            DIVISIÓN 01 • SERVICIO TÉCNICO ESPECIALIZADO
+          </span>
+          <h2 class="font-oswald text-3xl sm:text-5xl uppercase tracking-tight text-white drop-shadow-[3px_3px_0px_#0F294A]">
+            MANTENIMIENTO DE <span class="text-accent-yellow">LAPTOPS Y PC</span>
+          </h2>
+        </div>
+        <p class="font-roboto text-base sm:text-lg text-blue-100 max-w-md">
+          Evita el sobrecalentamiento, lentitud y fallas estructurales con mantenimiento preventivo y correctivo profesional en La Cruz.
+        </p>
+      </div>
+
+      <!-- Comparativa Hardware vs. Software (2 Columnas Estilo Blueprint) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+        <!-- Tarjeta HARDWARE (Etiqueta Verde Menta #29A383) -->
+        <article data-tilt data-tilt-max="4" data-tilt-speed="400" class="bp-card bg-white text-blueprint-ink p-6 sm:p-8 flex flex-col justify-between reveal-card">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="bg-accent-mint text-white font-oswald text-xl sm:text-2xl tracking-wider uppercase px-5 py-1.5 rounded-xl border-3 border-blueprint-ink shadow-blueprint-sm">
+                HARDWARE
+              </span>
+              <!-- Ilustración SVG PC Abierta y Pasta Térmica -->
+              <svg viewBox="0 0 120 75" class="w-28 h-16" aria-label="Ilustración Hardware PC y Ventilador">
+                <rect x="6" y="6" width="64" height="62" rx="6" fill="#E8EEF5" stroke="#0F294A" stroke-width="3.5"/>
+                <!-- Ventilador -->
+                <circle cx="38" cy="37" r="20" fill="#1B4D89" stroke="#0F294A" stroke-width="3"/>
+                <circle cx="38" cy="37" r="6" fill="#FFD200" stroke="#0F294A" stroke-width="2"/>
+                <path d="M38,19 L43,31 M55,37 L43,42 M38,55 L33,43 M21,37 L33,32" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <!-- Jeringa Pasta Térmica -->
+                <g transform="translate(82, 12) rotate(18)">
+                  <rect x="6" y="14" width="12" height="34" rx="2" fill="#29A383" stroke="#0F294A" stroke-width="2.5"/>
+                  <rect x="9" y="2" width="6" height="12" fill="#94A3B8" stroke="#0F294A" stroke-width="2"/>
+                  <line x1="12" y1="48" x2="12" y2="58" stroke="#0F294A" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <h3 class="font-oswald text-2xl uppercase text-blueprint-ink mb-4">
+              LIMPIEZA FÍSICA, TÉRMICA Y REPARACIÓN ESTRUCTURAL
+            </h3>
+
+            <ul class="space-y-3.5 font-roboto text-base sm:text-lg text-slate-800">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-mint text-white rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Limpieza interna profunda:</strong> Extracción de polvo y pelusa en placas base, disipadores y rejillas de ventilación.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-mint text-white rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Cambio de pasta térmica de alto rendimiento:</strong> Reducción inmediata de temperaturas en procesador (CPU) y tarjeta gráfica (GPU).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-mint text-white rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Reparación y reconstrucción de bisagras:</strong> Refuerzo de carcasas quebradas en laptops con resinas técnicas de alta resistencia.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-mint text-white rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Diagnóstico con multímetro y mejoras (Upgrades):</strong> Medición de voltajes, instalación de unidades SSD NVMe/SATA y ampliación de RAM.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t-2 border-slate-200 flex items-center justify-between">
+            <span class="font-fredoka text-xs text-accent-mintDark uppercase">
+              • Protección contra sobrecalentamiento
+            </span>
+            <button onclick="openContactModal('Mantenimiento de Hardware')" class="font-fredoka text-sm text-blueprint hover:text-blueprint-ink underline font-bold cursor-pointer">
+              Agendar Hardware →
+            </button>
+          </div>
+        </article>
+
+        <!-- Tarjeta SOFTWARE (Etiqueta Amarillo Destacado #FFD200) -->
+        <article data-tilt data-tilt-max="4" data-tilt-speed="400" class="bp-card bg-accent-card text-blueprint-ink p-6 sm:p-8 flex flex-col justify-between reveal-card">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="bg-accent-yellow text-blueprint-ink font-oswald text-xl sm:text-2xl tracking-wider uppercase px-5 py-1.5 rounded-xl border-3 border-blueprint-ink shadow-blueprint-sm">
+                SOFTWARE
+              </span>
+              <!-- Ilustración SVG Laptop + Escudo Sistema -->
+              <svg viewBox="0 0 120 75" class="w-28 h-16" aria-label="Ilustración Software y Optimización">
+                <rect x="16" y="10" width="76" height="48" rx="6" fill="#1B4D89" stroke="#0F294A" stroke-width="3.5"/>
+                <rect x="8" y="58" width="92" height="8" rx="4" fill="#94A3B8" stroke="#0F294A" stroke-width="3"/>
+                <!-- Barras rendimiento -->
+                <rect x="28" y="36" width="10" height="14" rx="2" fill="#FFD200"/>
+                <rect x="44" y="28" width="10" height="22" rx="2" fill="#29A383"/>
+                <rect x="60" y="20" width="10" height="30" rx="2" fill="#FFFFFF"/>
+                <!-- Escudo Check -->
+                <path d="M96,16 L112,22 V35 C112,45 96,52 96,52 C96,52 80,45 80,35 V22 Z" fill="#FFD200" stroke="#0F294A" stroke-width="3"/>
+                <path d="M90,34 L94,39 L103,29" fill="none" stroke="#0F294A" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <h3 class="font-oswald text-2xl uppercase text-blueprint-ink mb-4">
+              OPTIMIZACIÓN DE SISTEMA, RESPALDO Y SEGURIDAD
+            </h3>
+
+            <ul class="space-y-3.5 font-roboto text-base sm:text-lg text-slate-800">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-yellow text-blueprint-ink rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Optimización de sistema operativo:</strong> Limpieza de archivos temporales, depuración de procesos ocultos y aceleración de arranque.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-yellow text-blueprint-ink rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="shield" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Eliminación de malware y virus:</strong> Desinfección completa sin comprometer tus documentos personales ni tu privacidad.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-yellow text-blueprint-ink rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="hard-drive" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Respaldo seguro de información:</strong> Migración íntegra de archivos, fotos y proyectos antes de formatear o cambiar de disco.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 bg-accent-yellow text-blueprint-ink rounded-md p-1 border border-blueprint-ink shrink-0">
+                  <i data-lucide="settings" class="w-4 h-4"></i>
+                </span>
+                <span><strong>Instalación de programas esenciales y drivers:</strong> Configuración lista para estudiar, trabajar o diseñar con estabilidad.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t-2 border-slate-300 flex items-center justify-between">
+            <span class="font-fredoka text-xs text-blueprint-ink uppercase">
+              • Rendimiento fluido y seguro
+            </span>
+            <button onclick="openContactModal('Optimización de Software')" class="font-fredoka text-sm text-blueprint hover:text-blueprint-ink underline font-bold cursor-pointer">
+              Agendar Software →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tarifario Transparente del Taller en Colones (₡) -->
+      <div class="mb-14 reveal-section">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h3 class="font-oswald text-2xl sm:text-3xl uppercase text-white flex items-center gap-2.5">
+            <span class="bg-accent-yellow text-blueprint-ink px-3 py-1 rounded-lg border-2 border-blueprint-ink text-lg">₡</span>
+            TARIFARIO TRANSPARENTE DE TALLER
+          </h3>
+          <span class="font-fredoka text-xs sm:text-sm text-accent-yellow bg-blueprint-ink/90 px-3.5 py-1.5 rounded-full border border-accent-yellow/40">
+            Precios claros en Colones Costarricenses
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tarifa 1 -->
+          <div data-tilt data-tilt-max="5" class="bp-card bg-white text-blueprint-ink p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-accent-mint/15 text-accent-mintDark font-fredoka text-xs px-2.5 py-1 rounded-lg border border-accent-mint">
+                  LAPTOPS
+                </span>
+                <i data-lucide="laptop" class="w-5 h-5 text-blueprint"></i>
+              </div>
+              <h4 class="font-oswald text-xl uppercase leading-snug mb-2">
+                Mantenimiento Preventivo Laptop
+              </h4>
+              <div class="font-oswald text-3xl sm:text-4xl text-blueprint mb-3">
+                ₡15.000
+              </div>
+              <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+                Limpieza interna completa, cambio de pasta térmica, limpieza de ventilador y revisión general de temperaturas.
+              </p>
+            </div>
+            <button onclick="openContactModal('Mantenimiento Preventivo Laptop (₡15.000)')" class="bp-btn mt-5 w-full bg-accent-card hover:bg-accent-yellow text-blueprint-ink font-fredoka text-sm py-2 px-3 cursor-pointer">
+              Solicitar Servicio
+            </button>
+          </div>
+
+          <!-- Tarifa 2 -->
+          <div data-tilt data-tilt-max="5" class="bp-card bg-white text-blueprint-ink p-5 flex flex-col justify-between border-accent-yellow">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-accent-yellow text-blueprint-ink font-fredoka text-xs px-2.5 py-1 rounded-lg border border-blueprint-ink">
+                  ESCRITORIO / GAMER
+                </span>
+                <i data-lucide="pc-case" class="w-5 h-5 text-blueprint"></i>
+              </div>
+              <h4 class="font-oswald text-xl uppercase leading-snug mb-2">
+                Mantenimiento Preventivo PC de Torre
+              </h4>
+              <div class="font-oswald text-3xl sm:text-4xl text-blueprint mb-3">
+                ₡18.000
+              </div>
+              <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+                Desarme y limpieza profunda de gabinete, fuente, ventiladores, disipador y renovación de pasta térmica CPU.
+              </p>
+            </div>
+            <button onclick="openContactModal('Mantenimiento Preventivo PC de Torre (₡18.000)')" class="bp-btn mt-5 w-full bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-fredoka text-sm py-2 px-3 cursor-pointer">
+              Solicitar Servicio
+            </button>
+          </div>
+
+          <!-- Tarifa 3 -->
+          <div data-tilt data-tilt-max="5" class="bp-card bg-white text-blueprint-ink p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-blueprint/10 text-blueprint font-fredoka text-xs px-2.5 py-1 rounded-lg border border-blueprint">
+                  REVISIÓN TÉCNICA
+                </span>
+                <i data-lucide="activity" class="w-5 h-5 text-accent-mint"></i>
+              </div>
+              <h4 class="font-oswald text-xl uppercase leading-snug mb-2">
+                Diagnóstico Técnico Especializado
+              </h4>
+              <div class="font-oswald text-3xl sm:text-4xl text-blueprint mb-1">
+                ₡8.000
+              </div>
+              <span class="inline-block font-fredoka text-xs text-accent-mintDark mb-2">
+                *Abonable al costo de reparación
+              </span>
+              <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+                Evaluación con multímetro, pruebas de disco, memoria RAM, fuente de poder y detección de fallas.
+              </p>
+            </div>
+            <button onclick="openContactModal('Diagnóstico Técnico Especializado (₡8.000 abonable)')" class="bp-btn mt-5 w-full bg-accent-card hover:bg-accent-yellow text-blueprint-ink font-fredoka text-sm py-2 px-3 cursor-pointer">
+              Agendar Revisión
+            </button>
+          </div>
+
+          <!-- Tarifa 4 -->
+          <div data-tilt data-tilt-max="5" class="bp-card bg-white text-blueprint-ink p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-accent-mint/15 text-accent-mintDark font-fredoka text-xs px-2.5 py-1 rounded-lg border border-accent-mint">
+                  ESTRUCTURAL
+                </span>
+                <i data-lucide="hammer" class="w-5 h-5 text-blueprint"></i>
+              </div>
+              <h4 class="font-oswald text-xl uppercase leading-snug mb-2">
+                Reconstrucción de Bisagras
+              </h4>
+              <div class="font-oswald text-2xl sm:text-3xl text-blueprint mb-3 leading-tight">
+                Cotización según modelo
+              </div>
+              <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+                Reparación de anclajes rotos, ajuste de tensión de bisagras y restauración de carcasa en laptops.
+              </p>
+            </div>
+            <button onclick="openContactModal('Cotización Reconstrucción de Bisagras')" class="bp-btn mt-5 w-full bg-accent-mint hover:bg-accent-mintDark text-white font-fredoka text-sm py-2 px-3 cursor-pointer">
+              Cotizar Modelo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulador Interactivo de Diagnóstico Rápido -->
+      <div id="diagnostico" class="bp-card bg-blueprint-ink text-white p-6 sm:p-8 lg:p-10 reveal-section">
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+          <!-- Controles del Simulador -->
+          <div class="w-full lg:w-7/12 space-y-6">
+            <div>
+              <span class="bg-accent-yellow text-blueprint-ink font-fredoka text-xs px-3 py-1 rounded-full uppercase">
+                Herramienta Interactiva
+              </span>
+              <h3 class="font-oswald text-2xl sm:text-4xl uppercase mt-2">
+                SIMULADOR DE <span class="text-accent-mint">DIAGNÓSTICO RÁPIDO</span>
+              </h3>
+              <p class="font-roboto text-blue-200 text-base mt-1">
+                Selecciona tu tipo de equipo y el síntoma principal para obtener una recomendación técnica al instante.
+              </p>
+            </div>
+
+            <!-- Paso 1: Tipo de Equipo -->
+            <div>
+              <label class="font-fredoka text-sm uppercase tracking-wider text-accent-yellow block mb-2.5">
+                1. Tipo de Equipo:
+              </label>
+              <div class="grid grid-cols-2 gap-3" id="sim-device-group">
+                <button type="button" onclick="selectSimDevice('Laptop')" data-device="Laptop" class="sim-device-btn bp-btn bg-accent-yellow text-blueprint-ink font-fredoka py-3 px-4 flex items-center justify-center gap-2 cursor-pointer">
+                  <i data-lucide="laptop" class="w-5 h-5"></i>
+                  <span>Laptop / Portátil</span>
+                </button>
+                <button type="button" onclick="selectSimDevice('PC de Torre')" data-device="PC de Torre" class="sim-device-btn bp-btn bg-white text-blueprint-ink font-fredoka py-3 px-4 flex items-center justify-center gap-2 cursor-pointer">
+                  <i data-lucide="pc-case" class="w-5 h-5"></i>
+                  <span>PC de Torre</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso 2: Síntoma -->
+            <div>
+              <label class="font-fredoka text-sm uppercase tracking-wider text-accent-yellow block mb-2.5">
+                2. ¿Qué presenta el equipo?
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="sim-symptom-group">
+                <button type="button" onclick="selectSimSymptom('calienta')" data-symptom="calienta" class="sim-symptom-btn bp-btn bg-accent-mint text-white font-fredoka text-sm py-3 px-4 flex items-center gap-2.5 text-left cursor-pointer">
+                  <i data-lucide="flame" class="w-5 h-5 shrink-0"></i>
+                  <span>Se calienta mucho / suena fuerte el ventilador</span>
+                </button>
+                <button type="button" onclick="selectSimSymptom('lenta')" data-symptom="lenta" class="sim-symptom-btn bp-btn bg-white text-blueprint-ink font-fredoka text-sm py-3 px-4 flex items-center gap-2.5 text-left cursor-pointer">
+                  <i data-lucide="hourglass" class="w-5 h-5 text-blueprint shrink-0"></i>
+                  <span>Va muy lenta o tarda en encender</span>
+                </button>
+                <button type="button" onclick="selectSimSymptom('bisagra')" data-symptom="bisagra" class="sim-symptom-btn bp-btn bg-white text-blueprint-ink font-fredoka text-sm py-3 px-4 flex items-center gap-2.5 text-left cursor-pointer">
+                  <i data-lucide="wrench" class="w-5 h-5 text-blueprint shrink-0"></i>
+                  <span>Bisagra dañada o carcasa abierta</span>
+                </button>
+                <button type="button" onclick="selectSimSymptom('no_enciende')" data-symptom="no_enciende" class="sim-symptom-btn bp-btn bg-white text-blueprint-ink font-fredoka text-sm py-3 px-4 flex items-center gap-2.5 text-left cursor-pointer">
+                  <i data-lucide="power-off" class="w-5 h-5 text-blueprint shrink-0"></i>
+                  <span>No enciende o no da imagen en pantalla</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resultado del Simulador -->
+          <div class="w-full lg:w-5/12 bg-accent-card text-blueprint-ink border-3 border-blueprint-dark rounded-2xl p-6 shadow-blueprint-yellow">
+            <div class="flex items-center justify-between border-b-2 border-slate-300 pb-3 mb-4">
+              <span class="font-fredoka text-xs uppercase bg-blueprint-ink text-accent-yellow px-3 py-1 rounded-full">
+                Ficha Preliminar
+              </span>
+              <span id="sim-time-badge" class="font-fredoka text-xs text-accent-mintDark font-bold">
+                Tiempo est.: Mismo día / 24h
+              </span>
+            </div>
+
+            <h4 id="sim-plan-title" class="font-oswald text-2xl uppercase text-blueprint-ink mb-2">
+              Mantenimiento Preventivo + Pasta Térmica
+            </h4>
+            <div id="sim-plan-price" class="font-oswald text-3xl text-blueprint mb-3">
+              ₡15.000
+            </div>
+            <p id="sim-plan-desc" class="font-roboto text-sm sm:text-base text-slate-800 mb-4 leading-relaxed">
+              Ideal para evitar apagones térmicos. Incluye limpieza interna profunda de disipadores, ventilador y aplicación de pasta térmica de alto rendimiento.
+            </p>
+
+            <!-- Mensaje generado listo para copiar / enviar -->
+            <div class="bg-white border-2 border-blueprint-ink rounded-xl p-3 mb-4">
+              <span class="font-fredoka text-xs text-slate-500 block mb-1">Mensaje listo para @punto.silicio.la.cruz:</span>
+              <p id="sim-ready-message" class="font-roboto text-xs sm:text-sm text-blueprint-ink italic">
+                "Hola Punto Silicio La Cruz, tengo una Laptop que se calienta mucho y suena el ventilador. Me interesa el Mantenimiento Preventivo (₡15.000)."
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" onclick="copyDiagnosticMessage()" class="bp-btn flex-1 bg-white hover:bg-slate-100 text-blueprint-ink font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copiar Mensaje</span>
+              </button>
+              <button type="button" onclick="sendDiagnosticToModal()" class="bp-btn flex-1 bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Solicitar Ahora</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIVISIÓN 2: ESTUDIO WEB Y REPARACIÓN DE CÓDIGO (HTML, CSS, JS)        -->
+    <!-- ===================================================================== -->
+    <section id="division-web" class="division-block py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-white/15">
+      <!-- Encabezado División 2 -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-section">
+        <div>
+          <span class="inline-flex items-center gap-2 bg-accent-yellow text-blueprint-ink font-fredoka text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-blueprint-ink shadow-blueprint-sm mb-3">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+            DIVISIÓN 02 • ESTUDIO WEB & INGENIERÍA FRONTEND
+          </span>
+          <h2 class="font-oswald text-3xl sm:text-5xl uppercase tracking-tight text-white drop-shadow-[3px_3px_0px_#0F294A]">
+            DESARROLLO Y <span class="text-accent-yellow">REPARACIÓN WEB</span> (HTML, CSS, JS)
+          </h2>
+        </div>
+        <p class="font-roboto text-base sm:text-lg text-blue-100 max-w-md">
+          Creamos páginas web rápidas para negocios locales y rescatamos sitios existentes con errores de código, diseño roto o lentitud.
+        </p>
+      </div>
+
+      <!-- Dos Pilares del Estudio Web -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+        <!-- Pilar A: Creación Web desde Cero -->
+        <article data-tilt data-tilt-max="4" class="bp-card bg-white text-blueprint-ink p-6 sm:p-8 flex flex-col justify-between reveal-card">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="bg-blueprint text-white font-oswald text-lg sm:text-xl uppercase px-4 py-1.5 rounded-xl border-2 border-blueprint-ink">
+                CREACIÓN WEB DESDE CERO
+              </span>
+              <div class="p-2.5 rounded-xl bg-accent-yellow/30 border-2 border-blueprint-ink">
+                <i data-lucide="globe" class="w-6 h-6 text-blueprint-ink"></i>
+              </div>
+            </div>
+            <h3 class="font-oswald text-2xl uppercase mb-3">
+              SITIOS MODERNOS PARA NEGOCIOS Y EMPRENDIMIENTOS
+            </h3>
+            <p class="font-roboto text-base text-slate-700 mb-5">
+              Diseñamos presencia digital profesional pensada para convertir visitantes de Guanacaste y toda Costa Rica en clientes reales.
+            </p>
+            <ul class="space-y-3 font-roboto text-base text-slate-800">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mint shrink-0"></i>
+                <span>Diseño 100% adaptable (Mobile-First) para celulares, tablets y PC.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mint shrink-0"></i>
+                <span>Arquitectura semántica HTML5, CSS3 moderno y JavaScript limpio.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mint shrink-0"></i>
+                <span>Integración directa con redes sociales, catálogos y formularios.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t-2 border-slate-200 flex items-center justify-between">
+            <span class="font-fredoka text-xs text-blueprint uppercase">• Carga ultrarrápida</span>
+            <button onclick="openContactModal('Desarrollo de Sitio Web Nuevo')" class="font-fredoka text-sm text-blueprint hover:underline font-bold cursor-pointer">
+              Cotizar Web Nueva →
+            </button>
+          </div>
+        </article>
+
+        <!-- Pilar B: Reparación y Optimización HTML / CSS / JS -->
+        <article data-tilt data-tilt-max="4" class="bp-card bg-accent-card text-blueprint-ink p-6 sm:p-8 flex flex-col justify-between reveal-card">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="bg-accent-mint text-white font-oswald text-lg sm:text-xl uppercase px-4 py-1.5 rounded-xl border-2 border-blueprint-ink">
+                REPARACIÓN HTML • CSS • JS
+              </span>
+              <div class="p-2.5 rounded-xl bg-accent-mint/20 border-2 border-blueprint-ink">
+                <i data-lucide="bug-off" class="w-6 h-6 text-blueprint-ink"></i>
+              </div>
+            </div>
+            <h3 class="font-oswald text-2xl uppercase mb-3">
+              RESCATE, CORRECCIÓN Y OPTIMIZACIÓN DE WEBS EXISTENTES
+            </h3>
+            <p class="font-roboto text-base text-slate-700 mb-5">
+              ¿Tu página web se ve desordenada en celular, tiene botones que no funcionan o tarda mucho en cargar? Auditamos y reparamos el código fuente.
+            </p>
+            <ul class="space-y-3 font-roboto text-base text-slate-800">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mint shrink-0"></i>
+                <span><strong>Reparación de JavaScript:</strong> Eliminación de errores de consola, formularios rotos y scripts bloqueados.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mint shrink-0"></i>
+                <span><strong>Refactorización de CSS:</strong> Corrección de desbordamientos horizontales, menús rotos y diseño responsivo.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mint shrink-0"></i>
+                <span><strong>SEO Técnico y Velocidad:</strong> Optimización de etiquetas HTML, imágenes y rendimiento Lighthouse.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t-2 border-slate-300 flex items-center justify-between">
+            <span class="font-fredoka text-xs text-accent-mintDark uppercase">• Auditoría y corrección quirúrgica</span>
+            <button onclick="openContactModal('Reparación de Código HTML/CSS/JS')" class="font-fredoka text-sm text-blueprint hover:underline font-bold cursor-pointer">
+              Reparar mi Web →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- LABORATORIO INTERACTIVO: ANTES VS. DESPUÉS DE REPARACIÓN HTML / CSS / JS -->
+      <div id="laboratorio-web" class="bp-card bg-blueprint-ink text-white p-6 sm:p-8 lg:p-10 mb-14 reveal-section">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="bg-accent-mint text-white font-fredoka text-xs px-3 py-1 rounded-full uppercase">
+              Laboratorio Interactivo de Código
+            </span>
+            <h3 class="font-oswald text-2xl sm:text-4xl uppercase mt-2">
+              ANTES VS. DESPUÉS: <span class="text-accent-yellow">REPARACIÓN HTML / CSS / JS</span>
+            </h3>
+          </div>
+
+          <!-- Interruptor Interactivo Antes / Después -->
+          <div class="inline-flex bg-blueprint-dark p-1.5 rounded-2xl border-2 border-white/20 self-start">
+            <button type="button" id="btn-lab-before" onclick="setWebLabState('before')" class="px-4 py-2 rounded-xl font-fredoka text-sm transition cursor-pointer text-blue-200 hover:text-white">
+              ⚠️ Web Rota (Antes)
+            </button>
+            <button type="button" id="btn-lab-after" onclick="setWebLabState('after')" class="px-4 py-2 rounded-xl font-fredoka text-sm transition cursor-pointer bg-accent-mint text-white shadow-blueprint-sm">
+              ✅ Reparada por Punto Silicio
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Visual Comparativo -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Vista Previa Simulada del Navegador -->
+          <div class="lg:col-span-6 bg-slate-900 border-3 border-blueprint-dark rounded-2xl overflow-hidden flex flex-col">
+            <!-- Barra superior navegador -->
+            <div class="bg-slate-800 px-4 py-2.5 flex items-center justify-between border-b border-slate-700">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span id="lab-url-bar" class="code-font text-xs text-slate-300 bg-slate-900 px-3 py-1 rounded-md">
+                https://negocio-local.cr • Lighthouse: 99/100
+              </span>
+              <span id="lab-status-pill" class="font-fredoka text-xs bg-accent-mint text-white px-2.5 py-0.5 rounded-full">
+                OPTIMIZADA
+              </span>
+            </div>
+
+            <!-- Contenido simulado de la página -->
+            <div id="lab-browser-canvas" class="p-6 flex-1 flex flex-col justify-between transition-all duration-300 bg-white text-blueprint-ink">
+              <!-- Se actualiza dinámicamente vía JS -->
+            </div>
+          </div>
+
+          <!-- Diagnóstico Técnico de Código (HTML, CSS, JS) -->
+          <div class="lg:col-span-6 bg-accent-card text-blueprint-ink border-3 border-blueprint-dark rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h4 id="lab-diag-heading" class="font-oswald text-2xl uppercase text-blueprint-ink">
+                  INTERVENCIÓN APLICADA EN EL CÓDIGO
+                </h4>
+                <div id="lab-lighthouse-score" class="w-14 h-14 rounded-full bg-accent-mint text-white border-3 border-blueprint-ink flex flex-col items-center justify-center font-oswald leading-none shadow-blueprint-sm">
+                  <span class="text-lg">99</span>
+                  <span class="text-[10px]">SCORE</span>
+                </div>
+              </div>
+
+              <!-- Bloques HTML / CSS / JS -->
+              <div id="lab-code-details" class="space-y-3">
+                <!-- Se renderiza dinámicamente -->
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t-2 border-slate-300 flex flex-wrap items-center justify-between gap-3">
+              <span class="font-fredoka text-xs text-blueprint-ink">
+                ¿Tu sitio tiene fallos similares?
+              </span>
+              <button onclick="openContactModal('Auditoría y Reparación HTML/CSS/JS')" class="bp-btn bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-fredoka text-sm py-2 px-4 cursor-pointer">
+                Solicitar Auditoría Web
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paquetes de Estudio Web en Colones (₡) -->
+      <div class="reveal-section">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h3 class="font-oswald text-2xl sm:text-3xl uppercase text-white flex items-center gap-2.5">
+            <span class="bg-accent-mint text-white px-3 py-1 rounded-lg border-2 border-blueprint-ink text-lg">WEB</span>
+            PAQUETES DE ESTUDIO WEB
+          </h3>
+          <span class="font-fredoka text-xs sm:text-sm text-blue-100">
+            Soluciones escalables con código limpio y propiedad total de tu sitio
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Paquete 1: Reparación Express -->
+          <div data-tilt data-tilt-max="4" class="bp-card bg-white text-blueprint-ink p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-accent-mint text-white font-fredoka text-xs px-3 py-1 rounded-full border border-blueprint-ink mb-3">
+                MÁS SOLICITADO EN SOPORTE
+              </span>
+              <h4 class="font-oswald text-2xl uppercase mb-1">
+                Reparación Express HTML / CSS / JS
+              </h4>
+              <div class="font-oswald text-3xl text-blueprint mb-4">
+                Desde ₡18.000
+              </div>
+              <ul class="space-y-2.5 font-roboto text-sm sm:text-base text-slate-700 mb-6">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Corrección de errores visuales en móvil/desktop (CSS).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Solución de bugs en formularios, botones y scripts JS.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Limpieza de estructura HTML y mejora de tiempos de carga.</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="openContactModal('Paquete Reparación Express HTML/CSS/JS')" class="bp-btn w-full bg-accent-card hover:bg-accent-yellow text-blueprint-ink font-fredoka text-sm py-2.5 px-4 cursor-pointer">
+              Reparar mi Página
+            </button>
+          </div>
+
+          <!-- Paquete 2: Landing Page Negocio Local -->
+          <div data-tilt data-tilt-max="4" class="bp-card bg-accent-card text-blueprint-ink p-6 flex flex-col justify-between border-accent-yellow">
+            <div>
+              <span class="inline-block bg-accent-yellow text-blueprint-ink font-fredoka text-xs px-3 py-1 rounded-full border border-blueprint-ink mb-3">
+                IDEAL NEGOCIO LOCAL
+              </span>
+              <h4 class="font-oswald text-2xl uppercase mb-1">
+                Landing Page Profesional
+              </h4>
+              <div class="font-oswald text-3xl text-blueprint mb-4">
+                Desde ₡65.000
+              </div>
+              <ul class="space-y-2.5 font-roboto text-sm sm:text-base text-slate-700 mb-6">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Diseño moderno a medida enfocado en servicios o promociones.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>100% responsiva, rápida y optimizada para buscadores (SEO).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Botones de contacto directo e integración con redes sociales.</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="openContactModal('Paquete Landing Page Profesional')" class="bp-btn w-full bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-fredoka text-sm py-2.5 px-4 cursor-pointer">
+              Crear mi Landing Page
+            </button>
+          </div>
+
+          <!-- Paquete 3: Sitio Web Completo / Catálogo -->
+          <div data-tilt data-tilt-max="4" class="bp-card bg-white text-blueprint-ink p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-blueprint text-white font-fredoka text-xs px-3 py-1 rounded-full border border-blueprint-ink mb-3">
+                EMPRESAS Y CATÁLOGOS
+              </span>
+              <h4 class="font-oswald text-2xl uppercase mb-1">
+                Sitio Web Completo / Catálogo Digital
+              </h4>
+              <div class="font-oswald text-3xl text-blueprint mb-4">
+                Desde ₡120.000
+              </div>
+              <ul class="space-y-2.5 font-roboto text-sm sm:text-base text-slate-700 mb-6">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Múltiples secciones, galería de productos/servicios y filtros JS.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Efectos visuales fluidos, arquitectura escalable y código documentado.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mint mt-1 shrink-0"></i>
+                  <span>Asesoría técnica en dominio, alojamiento y mantenimiento continuo.</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="openContactModal('Paquete Sitio Web Completo / Catálogo')" class="bp-btn w-full bg-accent-mint hover:bg-accent-mintDark text-white font-fredoka text-sm py-2.5 px-4 cursor-pointer">
+              Cotizar Sitio Completo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA Y LLAMADO A LA ACCIÓN OFICIAL                           -->
+    <!-- ===================================================================== -->
+    <footer class="bg-blueprint-ink border-t-4 border-blueprint-dark pt-14 pb-10 px-4 sm:px-6 lg:px-8 mt-10">
+      <div class="max-w-7xl mx-auto">
+        <!-- Banner CTA Principal -->
+        <div class="bp-card bg-accent-yellow text-blueprint-ink p-6 sm:p-10 mb-12 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="text-center lg:text-left">
+            <span class="inline-block bg-blueprint-ink text-accent-yellow font-fredoka text-xs px-3 py-1 rounded-full uppercase mb-2">
+              Atención Técnica & Desarrollo Web
+            </span>
+            <h2 class="font-oswald text-3xl sm:text-4xl lg:text-5xl uppercase leading-tight">
+              ¿TU PC NECESITA MANTENIMIENTO O TU WEB REQUIERE REPARACIÓN?
+            </h2>
+            <p class="font-roboto text-base sm:text-lg text-blueprint-ink/90 mt-2 max-w-2xl">
+              Escríbenos directamente a nuestro Instagram oficial <strong>@punto.silicio.la.cruz</strong> o genera tu solicitud técnica en segundos.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
+            <button onclick="openContactModal('Solicitud desde Pie de Página')" class="bp-btn w-full sm:w-auto bg-blueprint-ink hover:bg-blueprint text-white font-oswald uppercase text-lg px-7 py-3.5 flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="message-square-plus" class="w-5 h-5 text-accent-yellow"></i>
+              <span>¡Contáctanos!</span>
+            </button>
+            <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="bp-btn w-full sm:w-auto bg-white hover:bg-accent-card text-blueprint-ink font-fredoka text-base px-5 py-3.5 flex items-center justify-center gap-2">
+              <i data-lucide="instagram" class="w-5 h-5 text-blueprint"></i>
+              <span>Abrir Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Información Institucional y Ubicación -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15 text-blue-100">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-3 h-3 rounded-full bg-accent-yellow"></span>
+              <span class="font-oswald text-2xl uppercase text-white">
+                PUNTO <span class="text-accent-yellow">SILICIO</span> LA CRUZ
+              </span>
+            </div>
+            <p class="font-roboto text-sm leading-relaxed">
+              Taller técnico especializado en mantenimiento preventivo y correctivo de computadoras, y estudio de desarrollo y reparación web en HTML, CSS y JavaScript.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-oswald text-lg uppercase text-accent-yellow mb-3">
+              Ubicación Oficial
+            </h4>
+            <p class="font-roboto text-sm flex items-center gap-2 text-white">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent-mint shrink-0"></i>
+              <span>La Cruz, Guanacaste, Costa Rica</span>
+            </p>
+            <p class="font-roboto text-xs text-blue-200 mt-2">
+              Atención previa coordinación por mensaje directo en Instagram.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-oswald text-lg uppercase text-accent-yellow mb-3">
+              Canal Oficial Instagram
+            </h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blueprint px-3.5 py-2 rounded-xl border border-white/25 hover:border-accent-yellow text-white font-fredoka text-sm transition">
+                <i data-lucide="instagram" class="w-4 h-4 text-accent-yellow"></i>
+                <span>@punto.silicio.la.cruz</span>
+              </a>
+              <button onclick="copyInstagram()" class="inline-flex items-center gap-1.5 bg-accent-mint hover:bg-accent-mintDark text-white font-fredoka text-xs px-3 py-2 rounded-xl border border-blueprint-ink cursor-pointer transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copiar usuario</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-roboto text-blue-300">
+          <p>© 2026 Punto Silicio La Cruz (@punto.silicio.la.cruz). Todos los derechos reservados.</p>
+          <p class="font-fredoka text-accent-mint">La Cruz, Guanacaste, Costa Rica</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTERACTIVO DE SOLICITUD DE SERVICIO ("¡CONTÁCTANOS!")           -->
+  <!-- ===================================================================== -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-blueprint-ink/80 backdrop-blur-sm">
+    <div class="bp-card bg-accent-card text-blueprint-ink w-full max-w-lg p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeContactModal()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white border-2 border-blueprint-ink flex items-center justify-center hover:bg-accent-yellow transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="bg-blueprint-ink text-accent-yellow font-fredoka text-xs px-3 py-1 rounded-full uppercase">
+        @punto.silicio.la.cruz • La Cruz, Guanacaste
+      </span>
+      <h3 class="font-oswald text-2xl sm:text-3xl uppercase mt-2 mb-1">
+        GENERADOR DE SOLICITUD TÉCNICA
+      </h3>
+      <p class="font-roboto text-sm text-slate-700 mb-5">
+        Completa los datos para generar tu ficha lista para copiar y enviarnos por mensaje directo en Instagram.
+      </p>
+
+      <form id="contact-form" onsubmit="handleFormGenerate(event)" class="space-y-4">
+        <div>
+          <label class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Tu Nombre</label>
+          <input type="text" id="modal-name" required placeholder="Ej. Carlos Méndez" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint" />
+        </div>
+
+        <div>
+          <label class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">División / Servicio Requerido</label>
+          <select id="modal-service" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint">
+            <option value="Mantenimiento Preventivo Laptop (₡15.000)">Taller: Mantenimiento Preventivo Laptop (₡15.000)</option>
+            <option value="Mantenimiento Preventivo PC de Torre (₡18.000)">Taller: Mantenimiento Preventivo PC de Torre (₡18.000)</option>
+            <option value="Diagnóstico Técnico Especializado (₡8.000 abonable)">Taller: Diagnóstico Técnico Especializado (₡8.000)</option>
+            <option value="Reconstrucción de Bisagras / Hardware">Taller: Reconstrucción de Bisagras / Hardware</option>
+            <option value="Optimización de Software / Respaldo">Taller: Optimización de Software / Respaldo</option>
+            <option value="Reparación Express HTML / CSS / JS">Estudio Web: Reparación Express HTML / CSS / JS</option>
+            <option value="Desarrollo de Sitio Web / Landing Page">Estudio Web: Desarrollo de Sitio Web / Landing Page</option>
+            <option value="Consulta General">Consulta General</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Detalles del equipo o página web</label>
+          <textarea id="modal-details" rows="3" required placeholder="Cuéntanos el modelo de tu laptop/PC o el enlace/problema de tu página web..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint"></textarea>
+        </div>
+
+        <button type="submit" class="bp-btn w-full bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase text-lg py-2.5 px-4 flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="file-check" class="w-5 h-5"></i>
+          <span>Generar Resumen de Solicitud</span>
+        </button>
+      </form>
+
+      <!-- Resultado generado -->
+      <div id="modal-output-box" class="hidden mt-5 pt-4 border-t-2 border-slate-300 space-y-3">
+        <div class="bg-white border-2 border-blueprint-ink rounded-xl p-3.5">
+          <span class="font-fredoka text-xs text-accent-mintDark uppercase block mb-1">
+            ✓ Resumen listo para enviar a @punto.silicio.la.cruz:
+          </span>
+          <pre id="modal-summary-text" class="font-roboto text-xs sm:text-sm text-blueprint-ink whitespace-pre-wrap"></pre>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button type="button" onclick="copyModalSummary()" class="bp-btn flex-1 bg-accent-mint text-white font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copiar Texto</span>
+          </button>
+          <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="bp-btn flex-1 bg-blueprint-ink text-white font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-1.5">
+            <i data-lucide="external-link" class="w-4 h-4 text-accent-yellow"></i>
+            <span>Ir a Instagram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación (Reemplazo elegante sin alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-blueprint-ink text-white border-3 border-accent-yellow rounded-2xl px-4 py-3 shadow-blueprint flex items-center gap-2.5 font-fredoka text-sm">
+      <i data-lucide="check-circle" class="w-5 h-5 text-accent-mint"></i>
+      <span id="toast-text">Copiado al portapapeles</span>
+    </div>
+  </div>
+
+  <script>
+    // Inicializar iconos Lucide
+    lucide.createIcons();
+
+    // =========================================================================
+    // 1. PARTICLES / NODOS DE SILICIO INTERACTIVOS EN FONDO BLUEPRINT
+    // =========================================================================
+    window.addEventListener('load', async () => {
+      try {
+        if (window.tsParticles) {
+          await tsParticles.load("tsparticles", {
+            fpsLimit: 60,
+            particles: {
+              number: { value: 38, density: { enable: true, area: 900 } },
+              color: { value: ["#FFD200", "#29A383", "#FFFFFF"] },
+              shape: { type: ["circle", "square"] },
+              opacity: { value: 0.35 },
+              size: { value: { min: 2, max: 4 } },
+              links: {
+                enable: true,
+                distance: 145,
+                color: "#93C5FD",
+                opacity: 0.22,
+                width: 1.2
+              },
+              move: {
+                enable: true,
+                speed: 0.9,
+                direction: "none",
+                outModes: { default: "bounce" }
+              }
+            },
+            interactivity: {
+              events: {
+                onHover: { enable: true, mode: "grab" },
+                resize: true
+              },
+              modes: {
+                grab: { distance: 160, links: { opacity: 0.55 } }
+              }
+            },
+            detectRetina: true
+          });
+        }
+      } catch (err) {
+        console.warn("tsParticles fallback:", err);
+      }
+
+      // =======================================================================
+      // 2. ANIMACIONES GSAP + SCROLLTRIGGER
+      // =======================================================================
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from(".hero-animate", {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power3.out"
+        });
+
+        gsap.utils.toArray(".reveal-section").forEach((sec) => {
+          gsap.from(sec, {
+            y: 30,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sec,
+              start: "top 86%",
+              once: true
+            }
+          });
+        });
+
+        gsap.utils.toArray(".reveal-card").forEach((card, idx) => {
+          gsap.from(card, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            delay: (idx % 2) * 0.12,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 88%",
+              once: true
+            }
+          });
+        });
+      }
+
+      // Inicializar estado por defecto del Simulador y Laboratorio Web
+      updateDiagnosticOutput();
+      setWebLabState('after');
+    });
+
+    // =========================================================================
+    // 3. SELECTOR INTERACTIVO DE DIVISIÓN (TALLER VS. ESTUDIO WEB VS. COMPLETA)
+    // =========================================================================
+    function setActiveDivision(mode, scrollTarget = null) {
+      const tallerSec = document.getElementById('division-taller');
+      const webSec = document.getElementById('division-web');
+      const tabs = document.querySelectorAll('.div-tab');
+
+      tabs.forEach((btn) => {
+        if (btn.dataset.mode === mode) {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-accent-yellow');
+        } else {
+          btn.classList.remove('bg-accent-yellow');
+          btn.classList.add('bg-white');
+        }
+      });
+
+      if (mode === 'all') {
+        tallerSec.classList.remove('hidden');
+        webSec.classList.remove('hidden');
+      } else if (mode === 'taller') {
+        tallerSec.classList.remove('hidden');
+        webSec.classList.add('hidden');
+      } else if (mode === 'web') {
+        tallerSec.classList.add('hidden');
+        webSec.classList.remove('hidden');
+      }
+
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+      }
+
+      if (scrollTarget) {
+        const el = document.querySelector(scrollTarget);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // 4. SIMULADOR INTERACTIVO DE DIAGNÓSTICO RÁPIDO
+    // =========================================================================
+    let simState = {
+      device: 'Laptop',
+      symptom: 'calienta'
+    };
+
+    const diagnosticRules = {
+      calienta: {
+        Laptop: {
+          title: 'Mantenimiento Preventivo Laptop + Pasta Térmica',
+          price: '₡15.000',
+          time: 'Tiempo est.: Mismo día / 24h',
+          desc: 'Limpieza interna profunda de disipador y turbina, más cambio de pasta térmica de alto rendimiento para reducir temperaturas.',
+          msg: 'Hola Punto Silicio La Cruz, tengo una Laptop que se calienta mucho y suena el ventilador. Me interesa el Mantenimiento Preventivo (₡15.000).'
+        },
+        'PC de Torre': {
+          title: 'Mantenimiento Preventivo PC de Torre',
+          price: '₡18.000',
+          time: 'Tiempo est.: Mismo día / 24h',
+          desc: 'Limpieza profunda de gabinete, ventiladores, fuente de poder y renovación de pasta térmica en procesador.',
+          msg: 'Hola Punto Silicio La Cruz, tengo una PC de Torre que se calienta bastante. Me interesa el Mantenimiento Preventivo (₡18.000).'
+        }
+      },
+      lenta: {
+        Laptop: {
+          title: 'Optimización de Software + Evaluación SSD/RAM',
+          price: 'Desde ₡8.000 (Diagnóstico abonable)',
+          time: 'Tiempo est.: 24h',
+          desc: 'Depuración del sistema operativo, eliminación de malware y revisión de salud del disco para evaluar mejora a SSD.',
+          msg: 'Hola Punto Silicio La Cruz, mi Laptop va muy lenta y tarda en encender. Quisiera coordinar una revisión y optimización.'
+        },
+        'PC de Torre': {
+          title: 'Optimización de Sistema + Evaluación Hardware',
+          price: 'Desde ₡8.000 (Diagnóstico abonable)',
+          time: 'Tiempo est.: 24h',
+          desc: 'Ajuste de arranque, limpieza de procesos pesados y verificación de almacenamiento y memoria RAM.',
+          msg: 'Hola Punto Silicio La Cruz, mi PC de Torre está muy lenta. Quisiera coordinar una revisión de software y almacenamiento.'
+        }
+      },
+      bisagra: {
+        Laptop: {
+          title: 'Reconstrucción Estructural de Bisagras',
+          price: 'Cotización según modelo',
+          time: 'Tiempo est.: 24h - 48h',
+          desc: 'Reconstrucción de anclajes plásticos internos con resina de alta resistencia y calibración de tensión de bisagras.',
+          msg: 'Hola Punto Silicio La Cruz, necesito cotizar la reparación/reconstrucción de bisagras para mi Laptop.'
+        },
+        'PC de Torre': {
+          title: 'Ajuste Estructural de Gabinete / Puertos',
+          price: '₡8.000 (Diagnóstico abonable)',
+          time: 'Tiempo est.: 24h',
+          desc: 'Revisión y fijación de paneles, soportes internos, bahías de disco o conectores frontales del gabinete.',
+          msg: 'Hola Punto Silicio La Cruz, necesito revisar un daño físico en el gabinete/puertos de mi PC de Torre.'
+        }
+      },
+      no_enciende: {
+        Laptop: {
+          title: 'Diagnóstico Técnico con Multímetro',
+          price: '₡8.000 (Abonable a reparación)',
+          time: 'Tiempo est.: 24h - 48h',
+          desc: 'Medición de cargador, etapa de entrada de voltaje, batería, memoria RAM y salida de video.',
+          msg: 'Hola Punto Silicio La Cruz, mi Laptop no enciende / no da imagen. Me gustaría agendar el Diagnóstico Técnico (₡8.000).'
+        },
+        'PC de Torre': {
+          title: 'Diagnóstico Técnico con Multímetro',
+          price: '₡8.000 (Abonable a reparación)',
+          time: 'Tiempo est.: 24h - 48h',
+          desc: 'Prueba de voltajes de fuente de poder, placa base, módulos RAM y tarjeta gráfica.',
+          msg: 'Hola Punto Silicio La Cruz, mi PC de Torre no enciende / no da video. Quisiera agendar el Diagnóstico Técnico (₡8.000).'
+        }
+      }
+    };
+
+    function selectSimDevice(device) {
+      simState.device = device;
+      document.querySelectorAll('.sim-device-btn').forEach((btn) => {
+        if (btn.dataset.device === device) {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-accent-yellow');
+        } else {
+          btn.classList.remove('bg-accent-yellow');
+          btn.classList.add('bg-white');
+        }
+      });
+      updateDiagnosticOutput();
+    }
+
+    function selectSimSymptom(symptom) {
+      simState.symptom = symptom;
+      document.querySelectorAll('.sim-symptom-btn').forEach((btn) => {
+        if (btn.dataset.symptom === symptom) {
+          btn.classList.remove('bg-white', 'text-blueprint-ink');
+          btn.classList.add('bg-accent-mint', 'text-white');
+        } else {
+          btn.classList.remove('bg-accent-mint', 'text-white');
+          btn.classList.add('bg-white', 'text-blueprint-ink');
+        }
+      });
+      updateDiagnosticOutput();
+    }
+
+    function updateDiagnosticOutput() {
+      const data = diagnosticRules[simState.symptom][simState.device];
+      document.getElementById('sim-plan-title').textContent = data.title;
+      document.getElementById('sim-plan-price').textContent = data.price;
+      document.getElementById('sim-time-badge').textContent = data.time;
+      document.getElementById('sim-plan-desc').textContent = data.desc;
+      document.getElementById('sim-ready-message').textContent = `"${data.msg}"`;
+    }
+
+    function copyDiagnosticMessage() {
+      const text = document.getElementById('sim-ready-message').textContent.replace(/^"|"$/g, '');
+      copyTextToClipboard(text, 'Diagnóstico copiado. ¡Pégalo en nuestro Instagram!');
+    }
+
+    function sendDiagnosticToModal() {
+      const data = diagnosticRules[simState.symptom][simState.device];
+      openContactModal(data.title, data.msg);
+    }
+
+    // =========================================================================
+    // 5. LABORATORIO INTERACTIVO "ANTES VS. DESPUÉS" HTML / CSS / JS
+    // =========================================================================
+    function setWebLabState(state) {
+      const btnBefore = document.getElementById('btn-lab-before');
+      const btnAfter = document.getElementById('btn-lab-after');
+      const urlBar = document.getElementById('lab-url-bar');
+      const statusPill = document.getElementById('lab-status-pill');
+      const browserCanvas = document.getElementById('lab-browser-canvas');
+      const diagHeading = document.getElementById('lab-diag-heading');
+      const scoreBadge = document.getElementById('lab-lighthouse-score');
+      const codeDetails = document.getElementById('lab-code-details');
+
+      if (state === 'before') {
+        btnBefore.classList.add('bg-red-500', 'text-white');
+        btnBefore.classList.remove('text-blue-200');
+        btnAfter.classList.remove('bg-accent-mint', 'text-white');
+        btnAfter.classList.add('text-blue-200');
+
+        urlBar.textContent = 'http://sitio-desactualizado.cr • 4 Errores JS';
+        statusPill.textContent = 'CON FALLOS';
+        statusPill.className = 'font-fredoka text-xs bg-red-500 text-white px-2.5 py-0.5 rounded-full';
+
+        browserCanvas.className = 'p-5 flex-1 flex flex-col justify-between bg-slate-200 text-slate-700 overflow-hidden';
+        browserCanvas.innerHTML = `
+          <div class="border-2 border-dashed border-red-400 p-3 bg-red-50 rounded-lg">
+            <div class="flex justify-between items-center text-xs text-red-700 code-font mb-2">
+              <span>[Uncaught TypeError: Cannot read 'addEventListener']</span>
+              <span>overflow-x!</span>
+            </div>
+            <div class="w-[118%] bg-slate-400 text-white p-2 text-xs font-serif">
+              Menú desbordado fuera de pantalla en móvil • Texto sin contraste
+            </div>
+          </div>
+          <div class="my-4 grid grid-cols-2 gap-2">
+            <div class="bg-slate-300 h-20 p-2 text-xs border border-slate-400">Imagen rota (404)</div>
+            <div class="bg-slate-300 h-20 p-2 text-xs border border-slate-400">Botón contacto sin acción</div>
+          </div>
+          <div class="bg-red-100 border border-red-400 text-red-800 text-xs p-2.5 rounded">
+            Resultado: El visitante abandona la página en menos de 5 segundos.
+          </div>
+        `;
+
+        diagHeading.textContent = 'PROBLEMAS DETECTADOS EN AUDITORÍA';
+        scoreBadge.className = 'w-14 h-14 rounded-full bg-red-500 text-white border-3 border-blueprint-ink flex flex-col items-center justify-center font-oswald leading-none';
+        scoreBadge.innerHTML = '<span class="text-lg">42</span><span class="text-[10px]">SCORE</span>';
+
+        codeDetails.innerHTML = `
+          <div class="bg-white border-2 border-red-400 rounded-xl p-3">
+            <span class="font-oswald text-sm uppercase text-red-600 block">HTML • Estructura Obsoleta</span>
+            <p class="font-roboto text-xs sm:text-sm text-slate-700">Falta etiqueta viewport móvil, etiquetas sin jerarquía y enlaces rotos.</p>
+          </div>
+          <div class="bg-white border-2 border-red-400 rounded-xl p-3">
+            <span class="font-oswald text-sm uppercase text-red-600 block">CSS • Maquetación Quebrada</span>
+            <p class="font-roboto text-xs sm:text-sm text-slate-700">Anchos fijos en píxeles que provocan scroll horizontal y superposición de textos.</p>
+          </div>
+          <div class="bg-white border-2 border-red-400 rounded-xl p-3">
+            <span class="font-oswald text-sm uppercase text-red-600 block">JavaScript • Scripts Bloqueados</span>
+            <p class="font-roboto text-xs sm:text-sm text-slate-700">Errores en consola que impiden enviar formularios o abrir el menú móvil.</p>
+          </div>
+        `;
+      } else {
+        btnAfter.classList.add('bg-accent-mint', 'text-white');
+        btnAfter.classList.remove('text-blue-200');
+        btnBefore.classList.remove('bg-red-500', 'text-white');
+        btnBefore.classList.add('text-blue-200');
+
+        urlBar.textContent = 'https://negocio-local.cr • Lighthouse: 99/100';
+        statusPill.textContent = 'OPTIMIZADA';
+        statusPill.className = 'font-fredoka text-xs bg-accent-mint text-white px-2.5 py-0.5 rounded-full';
+
+        browserCanvas.className = 'p-5 flex-1 flex flex-col justify-between bg-white text-blueprint-ink';
+        browserCanvas.innerHTML = `
+          <div class="flex items-center justify-between border-b-2 border-slate-200 pb-2.5">
+            <span class="font-oswald text-base uppercase text-blueprint">NEGOCIO LOCAL CR</span>
+            <span class="bg-accent-yellow text-blueprint-ink font-fredoka text-xs px-2.5 py-1 rounded-lg border border-blueprint-ink">Menú Fluido ✓</span>
+          </div>
+          <div class="my-4 bg-blueprint text-white p-4 rounded-xl border-2 border-blueprint-ink">
+            <span class="text-xs font-fredoka text-accent-yellow uppercase">100% Responsiva</span>
+            <h5 class="font-oswald text-xl uppercase mt-0.5">Diseño Limpio y Rápido en Cualquier Pantalla</h5>
+            <p class="font-roboto text-xs text-blue-100 mt-1">Sin desbordamientos, con tipografía legible y botones táctiles.</p>
+          </div>
+          <div class="bg-accent-mint/15 border border-accent-mint text-accent-mintDark font-fredoka text-xs p-2.5 rounded-xl flex items-center justify-between">
+            <span>✓ 0 Errores en consola JS</span>
+            <span>Carga &lt; 0.8s</span>
+          </div>
+        `;
+
+        diagHeading.textContent = 'INTERVENCIÓN APLICADA EN EL CÓDIGO';
+        scoreBadge.className = 'w-14 h-14 rounded-full bg-accent-mint text-white border-3 border-blueprint-ink flex flex-col items-center justify-center font-oswald leading-none';
+        scoreBadge.innerHTML = '<span class="text-lg">99</span><span class="text-[10px]">SCORE</span>';
+
+        codeDetails.innerHTML = `
+          <div class="bg-white border-2 border-accent-mint rounded-xl p-3">
+            <span class="font-oswald text-sm uppercase text-accent-mintDark block">HTML5 • Semántica y SEO Técnico</span>
+            <p class="font-roboto text-xs sm:text-sm text-slate-700">Meta viewport configurado, estructura accesible y etiquetas optimizadas para buscadores.</p>
+          </div>
+          <div class="bg-white border-2 border-accent-mint rounded-xl p-3">
+            <span class="font-oswald text-sm uppercase text-accent-mintDark block">CSS3 • Grid & Flexbox Adaptable</span>
+            <p class="font-roboto text-xs sm:text-sm text-slate-700">Eliminación de scroll horizontal y diseño fluido para celulares, tablets y monitores.</p>
+          </div>
+          <div class="bg-white border-2 border-accent-mint rounded-xl p-3">
+            <span class="font-oswald text-sm uppercase text-accent-mintDark block">JavaScript • Código Limpio y Modular</span>
+            <p class="font-roboto text-xs sm:text-sm text-slate-700">Manejo seguro de eventos, validación de formularios y animaciones fluidas sin errores.</p>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. MODAL DE CONTACTO Y UTILIDADES DE PORTAPAPELES
+    // =========================================================================
+    function openContactModal(preselectedService = 'Consulta General', prefilledDetails = '') {
+      const modal = document.getElementById('contact-modal');
+      const select = document.getElementById('modal-service');
+      const detailsInput = document.getElementById('modal-details');
+      const outputBox = document.getElementById('modal-output-box');
+
+      outputBox.classList.add('hidden');
+
+      // Buscar coincidencia o agregar opción temporal si viene de botón específico
+      let matched = false;
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.toLowerCase().includes(preselectedService.toLowerCase())) {
+          select.selectedIndex = i;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched && preselectedService) {
+        const opt = document.createElement('option');
+        opt.value = preselectedService;
+        opt.textContent = preselectedService;
+        select.insertBefore(opt, select.firstChild);
+        select.selectedIndex = 0;
+      }
+
+      if (prefilledDetails) {
+        detailsInput.value = prefilledDetails;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleFormGenerate(event) {
+      event.preventDefault();
+      const name = document.getElementById('modal-name').value.trim();
+      const service = document.getElementById('modal-service').value;
+      const details = document.getElementById('modal-details').value.trim();
+
+      const summary = `Hola @punto.silicio.la.cruz 👋\nNombre: ${name}\nServicio: ${service}\nDetalle: ${details}\nUbicación: La Cruz, Guanacaste`;
+
+      document.getElementById('modal-summary-text').textContent = summary;
+      document.getElementById('modal-output-box').classList.remove('hidden');
+      copyTextToClipboard(summary, 'Resumen generado y copiado al portapapeles');
+    }
+
+    function copyModalSummary() {
+      const summary = document.getElementById('modal-summary-text').textContent;
+      copyTextToClipboard(summary, 'Resumen copiado. ¡Pégalo en nuestro Instagram!');
+    }
+
+    function copyInstagram() {
+      copyTextToClipboard('@punto.silicio.la.cruz', 'Usuario @punto.silicio.la.cruz copiado');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3200);
+    }
+
+    // Cerrar modal al hacer clic fuera de la tarjeta
+    document.getElementById('contact-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'contact-modal') {
+        closeContactModal();
+      }
+    });
+  </script>
+</body>
+</html>

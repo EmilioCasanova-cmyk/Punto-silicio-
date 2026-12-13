@@ -1,0 +1,87 @@
+/* ============================================================
+   PUNTO SILICIO LA CRUZ — ESTILOS PERSONALIZADOS
+   (Complemento de Tailwind CSS vía CDN)
+   ============================================================ */
+
+/* Patrón de cuadrícula técnica Blueprint (mayor 100px y menor 20px) */
+body {
+  background-color: #1B4D89;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgba(173, 216, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(173, 216, 255, 0.05) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px;
+  color: #FFFFFF;
+  font-family: 'Roboto Condensed', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Bordes técnicos e ilustrados */
+.bp-card {
+  border: 3px solid #0F294A;
+  border-radius: 18px;
+  box-shadow: 6px 6px 0px #0F294A;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bp-card:hover {
+  box-shadow: 8px 8px 0px #0F294A;
+}
+
+.bp-btn {
+  border: 3px solid #0F294A;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0px #0F294A;
+  transition: all 0.18s ease;
+}
+
+.bp-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0F294A;
+}
+
+.bp-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #0F294A;
+}
+
+/* Contenedor de partículas de silicio detrás del contenido */
+#tsparticles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Marcas de registro técnico en esquinas */
+.blueprint-crosshair {
+  position: relative;
+}
+
+.blueprint-crosshair::before {
+  content: '+';
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  font-family: monospace;
+  font-size: 16px;
+  color: rgba(255, 210, 0, 0.6);
+  pointer-events: none;
+}
+
+/* Animación sutil para trazos SVG */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+/* Estilos de código en laboratorio */
+.code-font {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
