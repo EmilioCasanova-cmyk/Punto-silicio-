@@ -6,6 +6,9 @@
 tailwind.config = {
   theme: {
     extend: {
+      borderWidth: {
+        3: '3px',
+      },
       colors: {
         blueprint: {
           DEFAULT: '#1B4D89',
@@ -18,17 +21,21 @@ tailwind.config = {
           yellowHover: '#F5C400',
           mint: '#29A383',
           mintDark: '#1E7E65',
+          mintLight: '#5EEAD4',
+          mintText: '#5EEAD4',
           card: '#E8EEF5',
         }
       },
       fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
         oswald: ['Oswald', 'sans-serif'],
-        roboto: ['Roboto Condensed', 'sans-serif'],
+        roboto: ['Inter', 'sans-serif'],
         fredoka: ['Fredoka', 'sans-serif'],
       },
       boxShadow: {
         'blueprint': '6px 6px 0px #0F294A',
-        'blueprint-sm': '4px 4px 0px #0F294A',
+        'blueprint-sm': '3px 3px 0px #0F294A',
         'blueprint-yellow': '6px 6px 0px #FFD200',
         'blueprint-mint': '6px 6px 0px #29A383',
       }

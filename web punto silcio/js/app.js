@@ -117,15 +117,17 @@ function setActiveDivision(mode, scrollTarget = null) {
     }
   });
 
-  if (mode === 'all') {
-    tallerSec.classList.remove('hidden');
-    webSec.classList.remove('hidden');
-  } else if (mode === 'taller') {
-    tallerSec.classList.remove('hidden');
-    webSec.classList.add('hidden');
-  } else if (mode === 'web') {
-    tallerSec.classList.add('hidden');
-    webSec.classList.remove('hidden');
+  if (tallerSec && webSec) {
+    if (mode === 'all') {
+      tallerSec.classList.remove('hidden');
+      webSec.classList.remove('hidden');
+    } else if (mode === 'taller') {
+      tallerSec.classList.remove('hidden');
+      webSec.classList.add('hidden');
+    } else if (mode === 'web') {
+      tallerSec.classList.add('hidden');
+      webSec.classList.remove('hidden');
+    }
   }
 
   if (window.ScrollTrigger) {
@@ -242,8 +244,10 @@ function selectSimSymptom(symptom) {
 }
 
 function updateDiagnosticOutput() {
+  const planTitle = document.getElementById('sim-plan-title');
+  if (!planTitle) return;
   const data = diagnosticRules[simState.symptom][simState.device];
-  document.getElementById('sim-plan-title').textContent = data.title;
+  planTitle.textContent = data.title;
   document.getElementById('sim-plan-price').textContent = data.price;
   document.getElementById('sim-time-badge').textContent = data.time;
   document.getElementById('sim-plan-desc').textContent = data.desc;
@@ -266,6 +270,7 @@ function sendDiagnosticToModal() {
 function setWebLabState(state) {
   const btnBefore = document.getElementById('btn-lab-before');
   const btnAfter = document.getElementById('btn-lab-after');
+  if (!btnBefore || !btnAfter) return;
   const urlBar = document.getElementById('lab-url-bar');
   const statusPill = document.getElementById('lab-status-pill');
   const browserCanvas = document.getElementById('lab-browser-canvas');
@@ -465,8 +470,11 @@ function showToast(message) {
 }
 
 // Cerrar modal al hacer clic fuera de la tarjeta
-document.getElementById('contact-modal').addEventListener('click', (e) => {
-  if (e.target.id === 'contact-modal') {
-    closeContactModal();
-  }
-});
+const contactModalEl = document.getElementById('contact-modal');
+if (contactModalEl) {
+  contactModalEl.addEventListener('click', (e) => {
+    if (e.target.id === 'contact-modal') {
+      closeContactModal();
+    }
+  });
+}

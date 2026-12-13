@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Web & Desarrollo Digital para Negocios | Punto Silicio La Cruz</title>
+
+  <!-- Google Fonts: Inter, Oswald, Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN + configuración externa) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwin.config.js"></script>
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Librerías JS vía CDN con defer: GSAP + ScrollTrigger, tsParticles, Vanilla-Tilt, Lucide -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="antialiased selection:bg-accent-yellow selection:text-blueprint-ink">
+
+  <!-- Red de nodos de silicio interactiva (tsParticles) -->
+  <div id="tsparticles"></div>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="sticky top-0 z-40 bg-blueprint-ink/95 backdrop-blur-md border-b-4 border-blueprint-dark">
+    <div class="max-w-7xl xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Marca y Emblema -->
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-accent-yellow border-2 border-blueprint-ink flex items-center justify-center shadow-blueprint-sm overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 100 100" class="w-8 h-8 sm:w-10 sm:h-10" aria-label="Mascota Punto Silicio">
+            <circle cx="50" cy="50" r="46" fill="#1B4D89" stroke="#0F294A" stroke-width="4"/>
+            <polygon points="26,44 31,20 46,35" fill="#7D8B99" stroke="#0F294A" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="74,44 69,20 54,35" fill="#7D8B99" stroke="#0F294A" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="56" rx="26" ry="22" fill="#94A3B8" stroke="#0F294A" stroke-width="3.5"/>
+            <path d="M32,37 Q50,24 68,37 Z" fill="#FFD200" stroke="#0F294A" stroke-width="3"/>
+            <rect x="30" y="35" width="44" height="6" rx="3" fill="#FFD200" stroke="#0F294A" stroke-width="3"/>
+            <circle cx="41" cy="54" r="3.5" fill="#0F294A"/>
+            <circle cx="59" cy="54" r="3.5" fill="#0F294A"/>
+            <circle cx="42" cy="53" r="1.2" fill="#FFFFFF"/>
+            <circle cx="60" cy="53" r="1.2" fill="#FFFFFF"/>
+            <polygon points="47,60 53,60 50,64" fill="#FFD200" stroke="#0F294A" stroke-width="2"/>
+            <path d="M44,66 Q50,70 56,66" fill="none" stroke="#0F294A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="font-oswald text-lg sm:text-2xl tracking-wide uppercase text-white block leading-none truncate">
+            PUNTO <span class="text-accent-yellow">SILICIO</span>
+          </span>
+          <span class="font-fredoka text-[11px] sm:text-xs text-accent-mintText tracking-wider uppercase block truncate">
+            La Cruz • Guanacaste
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3 font-fredoka text-xs lg:text-sm">
+        <a href="index.html" class="min-h-[44px] px-2.5 lg:px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="home" class="w-4 h-4 text-accent-yellow shrink-0"></i> Inicio
+        </a>
+        <a href="taller.html" class="min-h-[44px] px-2.5 lg:px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="wrench" class="w-4 h-4 text-accent-mintText shrink-0"></i> División Técnica
+        </a>
+        <a href="web.html" aria-current="page" class="min-h-[44px] px-2.5 lg:px-3 py-2 rounded-xl bg-blueprint text-accent-yellow border border-accent-yellow/40 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="code-2" class="w-4 h-4 text-accent-yellow shrink-0"></i> Estudio Web
+        </a>
+        <a href="taller.html#diagnostico" class="min-h-[44px] px-2.5 lg:px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="cpu" class="w-4 h-4 text-accent-mintText shrink-0"></i> Diagnóstico
+        </a>
+        <a href="#laboratorio-web" class="min-h-[44px] px-2.5 lg:px-3 py-2 rounded-xl text-white hover:text-accent-yellow hover:bg-blueprint/60 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-4 h-4 text-accent-yellow shrink-0"></i> Reparador Web
+        </a>
+      </nav>
+
+      <!-- Acciones Rápidas Header -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="copyInstagram()" title="Copiar @punto.silicio.la.cruz" class="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 rounded-xl bg-blueprint text-white border-2 border-white/25 hover:border-accent-yellow font-fredoka text-xs transition cursor-pointer">
+          <i data-lucide="instagram" class="w-4 h-4 text-accent-yellow"></i>
+          <span>@punto.silicio.la.cruz</span>
+        </button>
+        <button type="button" onclick="openContactModal('Asesoría para Crear Web / Software de Negocio')" class="bp-btn min-h-[44px] bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase tracking-wide px-3 sm:px-4 py-2 text-xs sm:text-sm lg:text-base flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
+          <span>¡Contáctanos!</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden min-h-[44px] min-w-[44px] rounded-xl bg-blueprint border-2 border-white/25 hover:border-accent-yellow text-white flex items-center justify-center cursor-pointer transition">
+          <i data-lucide="menu" id="mobile-menu-icon-open" class="w-5 h-5"></i>
+          <i data-lucide="x" id="mobile-menu-icon-close" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Desplegable Móvil (< 768px) -->
+    <nav id="mobile-menu" aria-label="Menú móvil" class="hidden md:hidden border-t border-white/15 bg-blueprint-ink px-4 py-3 space-y-1.5 font-fredoka text-sm">
+      <a href="index.html" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+        <i data-lucide="home" class="w-4 h-4 text-accent-yellow shrink-0"></i> Inicio
+      </a>
+      <a href="taller.html" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+        <i data-lucide="wrench" class="w-4 h-4 text-accent-mintText shrink-0"></i> División Técnica
+      </a>
+      <a href="web.html" aria-current="page" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-accent-yellow text-blueprint-ink font-bold flex items-center gap-2.5">
+        <i data-lucide="code-2" class="w-4 h-4 shrink-0"></i> Estudio Web
+      </a>
+      <a href="taller.html#diagnostico" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+        <i data-lucide="cpu" class="w-4 h-4 text-accent-mintText shrink-0"></i> Diagnóstico
+      </a>
+      <a href="#laboratorio-web" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+        <i data-lucide="sparkles" class="w-4 h-4 text-accent-yellow shrink-0"></i> Reparador Web
+      </a>
+      <div class="pt-2 mt-2 border-t border-white/15 flex flex-wrap gap-2">
+        <button type="button" onclick="copyInstagram()" class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-blueprint text-white border border-white/25 hover:border-accent-yellow text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="instagram" class="w-4 h-4 text-accent-yellow shrink-0"></i>
+          <span>@punto.silicio.la.cruz</span>
+        </button>
+        <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-accent-mint text-white text-xs flex items-center justify-center gap-1.5">
+          <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+          <span>Abrir IG</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 3: VENTAJAS WEB PARA EMPRESAS, ETAPAS Y VALORACIÓN DE CASO    -->
+    <!-- ===================================================================== -->
+    <section id="division-web" class="division-block py-8 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl xl:max-w-[1360px] mx-auto">
+
+      <!-- 1. VENTAJAS DE TENER UNA WEB EN UNA EMPRESA -->
+      <div class="mb-10 sm:mb-14 hero-animate">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div>
+            <span class="inline-flex items-center gap-2 bg-accent-yellow text-blueprint-ink font-fredoka text-xs sm:text-sm px-3.5 sm:px-4 py-1.5 rounded-full border-2 border-blueprint-ink shadow-blueprint-sm mb-3">
+              <i data-lucide="code-2" class="w-4 h-4 shrink-0"></i>
+              ESTUDIO WEB & SOFTWARE • DIGITALIZA TU NEGOCIO EN LA CRUZ
+            </span>
+            <h1 class="font-oswald text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white drop-shadow-[3px_3px_0px_#0F294A]">
+              ¿POR QUÉ TU EMPRESA NECESITA UNA <span class="text-accent-yellow">PÁGINA WEB</span>?
+            </h1>
+          </div>
+          <p class="font-roboto text-base sm:text-lg text-blue-100 max-w-[65ch] lg:max-w-xl leading-relaxed">
+            Las redes sociales ayudan, pero una página web es la casa digital oficial de tu negocio: te da seriedad, atrae clientes que buscan en Google y vende tus productos o servicios las 24 horas.
+          </p>
+        </div>
+
+        <!-- 4 Ventajas Clave para Empresas y Negocios -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 sm:mb-10">
+          <div class="bg-blueprint-ink/90 border-2 border-accent-yellow/60 rounded-2xl p-4 sm:p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-yellow/20 text-accent-yellow flex items-center justify-center mb-3">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-oswald text-xl uppercase text-white mb-1">Abierta 24/7 para Vender</h2>
+            <p class="font-roboto text-sm text-blue-100">
+              Tus clientes consultan precios, catálogo y ubicación a cualquier hora, incluso cuando tu local físico ya cerró.
+            </p>
+          </div>
+          <div class="bg-blueprint-ink/90 border-2 border-accent-mint/60 rounded-2xl p-4 sm:p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-mint/20 text-accent-mintText flex items-center justify-center mb-3">
+              <i data-lucide="badge-check" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-oswald text-xl uppercase text-white mb-1">Confianza y Profesionalismo</h2>
+            <p class="font-roboto text-sm text-blue-100">
+              Un sitio propio diferencia a tu empresa de la competencia y transmite seriedad inmediata ante nuevos clientes y turistas.
+            </p>
+          </div>
+          <div class="bg-blueprint-ink/90 border-2 border-accent-yellow/60 rounded-2xl p-4 sm:p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-yellow/20 text-accent-yellow flex items-center justify-center mb-3">
+              <i data-lucide="search" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-oswald text-xl uppercase text-white mb-1">Visibilidad en Google</h2>
+            <p class="font-roboto text-sm text-blue-100">
+              Aparece cuando las personas de La Cruz y Guanacaste buscan exactamente lo que ofreces, sin depender solo de algoritmos.
+            </p>
+          </div>
+          <div class="bg-blueprint-ink/90 border-2 border-accent-mint/60 rounded-2xl p-4 sm:p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-mint/20 text-accent-mintText flex items-center justify-center mb-3">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-oswald text-xl uppercase text-white mb-1">Contacto Directo sin Fricción</h2>
+            <p class="font-roboto text-sm text-blue-100">
+              Integramos botones de consulta rápida, Instagram o WhatsApp para convertir visitantes en cotizaciones reales.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dos líneas de servicio: Creación Web y Reparación -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <article data-tilt-card data-tilt-max="4" class="bp-card bg-white text-blueprint-ink p-4 sm:p-6 lg:p-8 flex flex-col justify-between reveal-card">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <span class="bg-blueprint text-white font-oswald text-base sm:text-xl uppercase px-3.5 sm:px-4 py-1.5 rounded-xl border-2 border-blueprint-ink">
+                  CREACIÓN WEB & SOFTWARE A MEDIDA
+                </span>
+                <div class="p-2.5 rounded-xl bg-accent-yellow/30 border-2 border-blueprint-ink">
+                  <i data-lucide="globe" class="w-6 h-6 text-blueprint-ink"></i>
+                </div>
+              </div>
+              <h3 class="font-oswald text-2xl uppercase mb-3">
+                SITIOS MODERNOS PARA NEGOCIOS Y EMPRENDIMIENTOS
+              </h3>
+              <p class="font-roboto text-base text-slate-700 mb-5">
+                Diseñamos presencia digital profesional pensada para convertir visitantes de Guanacaste y toda Costa Rica en clientes reales.
+              </p>
+              <ul class="space-y-3 font-roboto text-sm sm:text-base text-slate-800">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mintDark mt-0.5 shrink-0"></i>
+                  <span>Diseño 100% adaptable (Mobile-First) para celulares, tablets y PC.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mintDark mt-0.5 shrink-0"></i>
+                  <span>Arquitectura semántica HTML5, CSS3 moderno y JavaScript limpio.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mintDark mt-0.5 shrink-0"></i>
+                  <span>Catálogos digitales, landing pages y herramientas web a la medida de tu negocio.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t-2 border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-fredoka text-xs text-blueprint uppercase">• Carga ultrarrápida y propiedad total</span>
+              <button type="button" onclick="openContactModal('Desarrollo de Sitio Web / Landing Page')" class="min-h-[44px] inline-flex items-center font-fredoka text-sm text-blueprint hover:underline font-bold cursor-pointer">
+                Cotizar Web Nueva →
+              </button>
+            </div>
+          </article>
+
+          <article data-tilt-card data-tilt-max="4" class="bp-card bg-accent-card text-blueprint-ink p-4 sm:p-6 lg:p-8 flex flex-col justify-between reveal-card">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <span class="bg-accent-mint text-white font-oswald text-base sm:text-xl uppercase px-3.5 sm:px-4 py-1.5 rounded-xl border-2 border-blueprint-ink">
+                  REPARACIÓN HTML • CSS • JS
+                </span>
+                <div class="p-2.5 rounded-xl bg-accent-mint/20 border-2 border-blueprint-ink">
+                  <i data-lucide="bug-off" class="w-6 h-6 text-blueprint-ink"></i>
+                </div>
+              </div>
+              <h3 class="font-oswald text-2xl uppercase mb-3">
+                RESCATE, CORRECCIÓN Y OPTIMIZACIÓN DE WEBS EXISTENTES
+              </h3>
+              <p class="font-roboto text-base text-slate-700 mb-5">
+                ¿Tu página web actual se ve desordenada en celular, tiene botones que no funcionan o tarda mucho en cargar? Auditamos y reparamos el código fuente.
+              </p>
+              <ul class="space-y-3 font-roboto text-sm sm:text-base text-slate-800">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mintDark mt-0.5 shrink-0"></i>
+                  <span><strong>Reparación de JavaScript:</strong> Eliminación de errores de consola, formularios rotos y scripts bloqueados.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mintDark mt-0.5 shrink-0"></i>
+                  <span><strong>Refactorización de CSS:</strong> Corrección de desbordamientos horizontales, menús rotos y diseño responsivo.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-mintDark mt-0.5 shrink-0"></i>
+                  <span><strong>SEO Técnico y Velocidad:</strong> Optimización de etiquetas HTML, imágenes y rendimiento Lighthouse.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t-2 border-slate-300 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-fredoka text-xs text-accent-mintDark uppercase">• Auditoría y corrección quirúrgica</span>
+              <button type="button" onclick="openContactModal('Reparación Express HTML / CSS / JS')" class="min-h-[44px] inline-flex items-center font-fredoka text-sm text-blueprint hover:underline font-bold cursor-pointer">
+                Reparar mi Web →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2. ETAPAS DEL DESARROLLO DE UNA WEB -->
+      <div id="etapas-web" class="bp-card bg-accent-card text-blueprint-ink p-4 sm:p-6 lg:p-10 mb-10 sm:mb-14 reveal-section">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <span class="inline-block bg-blueprint-ink text-accent-yellow font-fredoka text-xs px-3.5 py-1 rounded-full uppercase mb-2">
+            Proceso Transparente Paso a Paso
+          </span>
+          <h2 class="font-oswald text-3xl sm:text-4xl uppercase">
+            LAS 4 ETAPAS DEL <span class="text-blueprint">DESARROLLO DE TU WEB</span>
+          </h2>
+          <p class="font-roboto text-base text-slate-700 mt-2 max-w-[65ch] mx-auto">
+            Trabajamos de forma cercana y ordenada para que sepas exactamente cómo avanza tu proyecto desde la primera conversación hasta el lanzamiento.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="bg-white border-2 border-blueprint-ink rounded-2xl p-4 sm:p-5 relative">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-accent-yellow text-blueprint-ink font-oswald text-lg border-2 border-blueprint-ink mb-3">
+              01
+            </span>
+            <h3 class="font-oswald text-xl uppercase mb-2">Análisis y Estrategia</h3>
+            <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+              Conversamos sobre tu negocio, tus clientes en La Cruz o Costa Rica y definimos qué secciones, funciones y objetivos debe cumplir la web.
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-blueprint-ink rounded-2xl p-4 sm:p-5 relative">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-accent-mint text-white font-oswald text-lg border-2 border-blueprint-ink mb-3">
+              02
+            </span>
+            <h3 class="font-oswald text-xl uppercase mb-2">Diseño y Estructura</h3>
+            <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+              Organizamos los textos, identidad visual, colores y navegación pensando primero en la comodidad desde teléfonos celulares.
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-blueprint-ink rounded-2xl p-4 sm:p-5 relative">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blueprint text-white font-oswald text-lg border-2 border-blueprint-ink mb-3">
+              03
+            </span>
+            <h3 class="font-oswald text-xl uppercase mb-2">Programación Limpia</h3>
+            <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+              Construimos tu sitio o herramienta web con HTML5, CSS3 y JavaScript optimizado para cargar en segundos y sin errores.
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-blueprint-ink rounded-2xl p-4 sm:p-5 relative">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-accent-yellow text-blueprint-ink font-oswald text-lg border-2 border-blueprint-ink mb-3">
+              04
+            </span>
+            <h3 class="font-oswald text-xl uppercase mb-2">Pruebas y Lanzamiento</h3>
+            <p class="font-roboto text-sm text-slate-700 leading-relaxed">
+              Verificamos botones, formularios, velocidad y SEO básico antes de publicar, y te acompañamos en su puesta en marcha.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LABORATORIO INTERACTIVO -->
+      <div id="laboratorio-web" class="bp-card bg-blueprint-ink text-white p-4 sm:p-6 lg:p-10 mb-10 sm:mb-14 reveal-section">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="bg-accent-mint text-white font-fredoka text-xs px-3 py-1 rounded-full uppercase">
+              Laboratorio Interactivo de Código
+            </span>
+            <h3 class="font-oswald text-2xl sm:text-4xl uppercase mt-2">
+              ANTES VS. DESPUÉS: <span class="text-accent-yellow">REPARACIÓN HTML / CSS / JS</span>
+            </h3>
+          </div>
+
+          <div class="flex flex-col sm:inline-flex sm:flex-row bg-blueprint-dark p-1.5 rounded-2xl border-2 border-white/20 w-full sm:w-auto gap-1.5 sm:gap-1">
+            <button type="button" id="btn-lab-before" onclick="setWebLabState('before')" class="min-h-[44px] px-4 py-2 rounded-xl font-fredoka text-sm transition cursor-pointer text-blue-200 hover:text-white text-center">
+              ⚠️ Web Rota (Antes)
+            </button>
+            <button type="button" id="btn-lab-after" onclick="setWebLabState('after')" class="min-h-[44px] px-4 py-2 rounded-xl font-fredoka text-sm transition cursor-pointer bg-accent-mint text-white shadow-blueprint-sm text-center">
+              ✅ Reparada por Punto Silicio
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div class="lg:col-span-6 bg-slate-900 border-3 border-blueprint-dark rounded-2xl overflow-hidden flex flex-col min-w-0">
+            <div class="bg-slate-800 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span id="lab-url-bar" class="code-font text-[11px] sm:text-xs text-slate-300 bg-slate-900 px-2.5 sm:px-3 py-1 rounded-md min-w-0 max-w-full truncate">
+                https://negocio-local.cr • Lighthouse: 99/100
+              </span>
+              <span id="lab-status-pill" class="font-fredoka text-xs bg-accent-mint text-white px-2.5 py-0.5 rounded-full shrink-0">
+                OPTIMIZADA
+              </span>
+            </div>
+
+            <div id="lab-browser-canvas" class="p-4 sm:p-6 flex-1 flex flex-col justify-between transition-all duration-300 bg-white text-blueprint-ink overflow-hidden">
+              <!-- Se actualiza dinámicamente vía JS -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-accent-card text-blueprint-ink border-3 border-blueprint-dark rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <h4 id="lab-diag-heading" class="font-oswald text-xl sm:text-2xl uppercase text-blueprint-ink">
+                  INTERVENCIÓN APLICADA EN EL CÓDIGO
+                </h4>
+                <div id="lab-lighthouse-score" class="w-14 h-14 shrink-0 rounded-full bg-accent-mint text-white border-3 border-blueprint-ink flex flex-col items-center justify-center font-oswald leading-none shadow-blueprint-sm">
+                  <span class="text-lg">99</span>
+                  <span class="text-[10px]">SCORE</span>
+                </div>
+              </div>
+
+              <div id="lab-code-details" class="space-y-3">
+                <!-- Se renderiza dinámicamente -->
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t-2 border-slate-300 flex flex-wrap items-center justify-between gap-3">
+              <span class="font-fredoka text-xs text-blueprint-ink">
+                ¿Tu sitio tiene fallos similares?
+              </span>
+              <button type="button" onclick="openContactModal('Reparación Express HTML / CSS / JS')" class="bp-btn min-h-[44px] bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-fredoka text-sm py-2 px-4 cursor-pointer">
+                Solicitar Auditoría Web
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paquetes de Estudio Web -->
+      <div class="mb-10 sm:mb-14 reveal-section">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h2 class="font-oswald text-2xl sm:text-3xl uppercase text-white flex items-center gap-2.5">
+            <span class="bg-accent-mint text-white px-3 py-1 rounded-lg border-2 border-blueprint-ink text-lg shrink-0">WEB</span>
+            <span>PAQUETES DE ESTUDIO WEB</span>
+          </h2>
+          <span class="font-fredoka text-xs sm:text-sm text-blue-100">
+            Soluciones escalables con código limpio y propiedad total de tu sitio
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-tilt-card data-tilt-max="4" class="bp-card bg-white text-blueprint-ink p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-accent-mint text-white font-fredoka text-xs px-3 py-1 rounded-full border border-blueprint-ink mb-3">
+                RESCATE Y SOPORTE WEB
+              </span>
+              <h3 class="font-oswald text-2xl uppercase mb-1">
+                Reparación Express HTML / CSS / JS
+              </h3>
+              <div class="font-oswald text-3xl text-blueprint mb-4">
+                Desde ₡18.000
+              </div>
+              <ul class="space-y-2.5 font-roboto text-sm sm:text-base text-slate-700 mb-6">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Corrección de errores visuales en móvil/desktop (CSS).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Solución de bugs en formularios, botones y scripts JS.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Limpieza de estructura HTML y mejora de tiempos de carga.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="openContactModal('Reparación Express HTML / CSS / JS')" class="bp-btn min-h-[44px] w-full bg-accent-card hover:bg-accent-yellow text-blueprint-ink font-fredoka text-sm py-2.5 px-4 cursor-pointer">
+              Reparar mi Página
+            </button>
+          </div>
+
+          <div data-tilt-card data-tilt-max="4" class="bp-card bg-accent-card text-blueprint-ink p-4 sm:p-6 flex flex-col justify-between border-accent-yellow">
+            <div>
+              <span class="inline-block bg-accent-yellow text-blueprint-ink font-fredoka text-xs px-3 py-1 rounded-full border border-blueprint-ink mb-3">
+                IDEAL NEGOCIO LOCAL
+              </span>
+              <h3 class="font-oswald text-2xl uppercase mb-1">
+                Landing Page Profesional
+              </h3>
+              <div class="font-oswald text-3xl text-blueprint mb-4">
+                Desde ₡65.000
+              </div>
+              <ul class="space-y-2.5 font-roboto text-sm sm:text-base text-slate-700 mb-6">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Diseño moderno a medida enfocado en servicios o promociones.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>100% responsiva, rápida y optimizada para buscadores (SEO).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Botones de contacto directo e integración con redes sociales.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="openContactModal('Desarrollo de Sitio Web / Landing Page')" class="bp-btn min-h-[44px] w-full bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-fredoka text-sm py-2.5 px-4 cursor-pointer">
+              Crear mi Landing Page
+            </button>
+          </div>
+
+          <div data-tilt-card data-tilt-max="4" class="bp-card bg-white text-blueprint-ink p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-blueprint text-white font-fredoka text-xs px-3 py-1 rounded-full border border-blueprint-ink mb-3">
+                EMPRESAS Y CATÁLOGOS
+              </span>
+              <h3 class="font-oswald text-2xl uppercase mb-1">
+                Sitio Web Completo / Catálogo Digital
+              </h3>
+              <div class="font-oswald text-3xl text-blueprint mb-4">
+                Desde ₡120.000
+              </div>
+              <ul class="space-y-2.5 font-roboto text-sm sm:text-base text-slate-700 mb-6">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Múltiples secciones, galería de productos/servicios y filtros JS.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Efectos visuales fluidos, arquitectura escalable y código documentado.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-accent-mintDark mt-1 shrink-0"></i>
+                  <span>Asesoría técnica en dominio, alojamiento y mantenimiento continuo.</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="openContactModal('Desarrollo de Sitio Web / Landing Page', 'Hola, me interesa cotizar un Sitio Web Completo o Catálogo Digital para mi empresa.')" class="bp-btn min-h-[44px] w-full bg-accent-mint hover:bg-accent-mintDark text-white font-fredoka text-sm py-2.5 px-4 cursor-pointer">
+              Cotizar Sitio Completo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. INVITACIÓN A CONTACTAR PARA VALORAR SU CASO Y NEGOCIO -->
+      <div class="bp-card bg-white text-blueprint-ink p-4 sm:p-6 lg:p-10 reveal-section border-accent-mint">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 bg-accent-mint text-white font-fredoka text-xs px-3.5 py-1 rounded-full uppercase">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Valoración Personalizada Sin Compromiso
+            </span>
+            <h2 class="font-oswald text-3xl sm:text-4xl uppercase leading-tight">
+              ¿CADA NEGOCIO ES ÚNICO? <span class="text-blueprint">CONVERSEMOS Y VALORAMOS TU CASO</span>
+            </h2>
+            <p class="font-roboto text-base sm:text-lg text-slate-700 max-w-[65ch] leading-relaxed">
+              Cuéntanos qué vende tu empresa, qué problema quieres resolver o si ya tienes una página que necesita mejoras. Te orientamos con honestidad sobre la solución web ideal para tu presupuesto en La Cruz, Guanacaste.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
+            <button type="button" onclick="openContactModal('Asesoría para Crear Web / Software de Negocio', 'Hola, quiero que valoremos el caso de mi negocio para crear o mejorar nuestra página web.')" class="bp-btn min-h-[44px] bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase text-lg px-7 py-3 flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              <span>Valorar Mi Negocio</span>
+            </button>
+            <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="bp-btn min-h-[44px] bg-blueprint-ink hover:bg-blueprint text-white font-fredoka text-base px-6 py-3 flex items-center justify-center gap-2">
+              <i data-lucide="instagram" class="w-5 h-5 text-accent-yellow"></i>
+              <span>Escribir por Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-blueprint-ink border-t-4 border-blueprint-dark pt-10 sm:pt-14 pb-10 px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10">
+      <div class="max-w-7xl xl:max-w-[1360px] mx-auto">
+        <div class="bp-card bg-accent-yellow text-blueprint-ink p-4 sm:p-6 lg:p-10 mb-10 sm:mb-12 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="text-center lg:text-left">
+            <span class="inline-block bg-blueprint-ink text-accent-yellow font-fredoka text-xs px-3 py-1 rounded-full uppercase mb-2">
+              Estudio Web • La Cruz, Guanacaste
+            </span>
+            <h2 class="font-oswald text-2xl sm:text-4xl lg:text-5xl uppercase leading-tight">
+              ¿LISTO PARA DAR EL SALTO DIGITAL CON TU EMPRESA?
+            </h2>
+            <p class="font-roboto text-base sm:text-lg text-blueprint-ink/90 mt-2 max-w-[65ch]">
+              Escríbenos directamente a nuestro Instagram oficial <strong>@punto.silicio.la.cruz</strong> o genera tu ficha de valoración en segundos.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
+            <button type="button" onclick="openContactModal('Asesoría para Crear Web / Software de Negocio')" class="bp-btn min-h-[44px] w-full sm:w-auto bg-blueprint-ink hover:bg-blueprint text-white font-oswald uppercase text-lg px-7 py-3 flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="message-square-plus" class="w-5 h-5 text-accent-yellow"></i>
+              <span>¡Contáctanos!</span>
+            </button>
+            <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="bp-btn min-h-[44px] w-full sm:w-auto bg-white hover:bg-accent-card text-blueprint-ink font-fredoka text-base px-5 py-3 flex items-center justify-center gap-2">
+              <i data-lucide="instagram" class="w-5 h-5 text-blueprint"></i>
+              <span>Abrir Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15 text-blue-100">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-3 h-3 rounded-full bg-accent-yellow"></span>
+              <span class="font-oswald text-2xl uppercase text-white">
+                PUNTO <span class="text-accent-yellow">SILICIO</span> LA CRUZ
+              </span>
+            </div>
+            <p class="font-roboto text-sm leading-relaxed">
+              Estudio de desarrollo y reparación web en HTML, CSS y JavaScript para emprendedores y empresas de La Cruz, Guanacaste.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-oswald text-lg uppercase text-accent-yellow mb-3">
+              Ubicación Oficial
+            </h4>
+            <p class="font-roboto text-sm flex items-center gap-2 text-white">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent-mintText shrink-0"></i>
+              <span>La Cruz, Guanacaste, Costa Rica</span>
+            </p>
+            <p class="font-roboto text-xs text-blue-200 mt-2">
+              Atención previa coordinación por mensaje directo en Instagram.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-oswald text-lg uppercase text-accent-yellow mb-3">
+              Canal Oficial Instagram
+            </h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-2 bg-blueprint px-3.5 py-2 rounded-xl border border-white/25 hover:border-accent-yellow text-white font-fredoka text-sm transition">
+                <i data-lucide="instagram" class="w-4 h-4 text-accent-yellow"></i>
+                <span>@punto.silicio.la.cruz</span>
+              </a>
+              <button type="button" onclick="copyInstagram()" class="min-h-[44px] inline-flex items-center gap-1.5 bg-accent-mint hover:bg-accent-mintDark text-white font-fredoka text-xs px-3.5 py-2 rounded-xl border border-blueprint-ink cursor-pointer transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copiar usuario</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-roboto text-blue-300">
+          <p>© 2026 Punto Silicio La Cruz (@punto.silicio.la.cruz). Todos los derechos reservados.</p>
+          <p class="font-fredoka text-accent-mintText">La Cruz, Guanacaste, Costa Rica</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL INTERACTIVO DE SOLICITUD DE SERVICIO -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-blueprint-ink/80 backdrop-blur-sm">
+    <div class="bp-card bg-accent-card text-blueprint-ink w-full max-w-lg p-4 sm:p-6 lg:p-8 relative max-h-[90dvh] overflow-y-auto">
+      <button type="button" onclick="closeContactModal()" aria-label="Cerrar ventana" class="absolute top-3.5 right-3.5 min-h-[44px] min-w-[44px] rounded-xl bg-white border-2 border-blueprint-ink flex items-center justify-center hover:bg-accent-yellow transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="bg-blueprint-ink text-accent-yellow font-fredoka text-xs px-3 py-1 rounded-full uppercase">
+        @punto.silicio.la.cruz • La Cruz, Guanacaste
+      </span>
+      <h3 class="font-oswald text-2xl sm:text-3xl uppercase mt-2 mb-1 pr-12">
+        GENERADOR DE SOLICITUD TÉCNICA
+      </h3>
+      <p class="font-roboto text-sm text-slate-700 mb-4 sm:mb-5">
+        Completa los datos para generar tu ficha lista para copiar y enviarnos por mensaje directo en Instagram.
+      </p>
+
+      <form id="contact-form" onsubmit="handleFormGenerate(event)" class="space-y-4">
+        <div>
+          <label for="modal-name" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Tu Nombre</label>
+          <input type="text" id="modal-name" required placeholder="Ej. Carlos Méndez" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint" />
+        </div>
+
+        <div>
+          <label for="modal-service" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">División / Servicio Requerido</label>
+          <select id="modal-service" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint">
+            <option value="Asesoría para Crear Web / Software de Negocio">Estudio Web: Valorar Web / Software para mi Negocio</option>
+            <option value="Desarrollo de Sitio Web / Landing Page">Estudio Web: Desarrollo de Sitio Web / Landing Page</option>
+            <option value="Reparación Express HTML / CSS / JS">Estudio Web: Reparación Express HTML / CSS / JS</option>
+            <option value="Mantenimiento Preventivo Laptop (₡15.000)">Taller: Mantenimiento Preventivo Laptop (₡15.000)</option>
+            <option value="Mantenimiento Preventivo PC de Torre (₡18.000)">Taller: Mantenimiento Preventivo PC de Torre (₡18.000)</option>
+            <option value="Plan de Mantenimiento Preventivo para PYMEs">Taller: Plan de Mantenimiento para Empresas / PYMEs</option>
+            <option value="Diagnóstico Técnico Especializado (₡8.000 abonable)">Taller: Diagnóstico Técnico Especializado (₡8.000)</option>
+            <option value="Reconstrucción de Bisagras / Hardware">Taller: Reconstrucción de Bisagras / Hardware</option>
+            <option value="Optimización de Software / Respaldo">Taller: Optimización de Software / Respaldo</option>
+            <option value="Consulta General">Consulta General</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modal-details" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Cuéntanos sobre tu negocio o página web</label>
+          <textarea id="modal-details" rows="3" required placeholder="¿A qué se dedica tu negocio, qué te gustaría lograr con tu web o qué falla necesitas reparar?" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint"></textarea>
+        </div>
+
+        <button type="submit" class="bp-btn min-h-[44px] w-full bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase text-lg py-2.5 px-4 flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="file-check" class="w-5 h-5"></i>
+          <span>Generar Resumen de Solicitud</span>
+        </button>
+      </form>
+
+      <div id="modal-output-box" class="hidden mt-5 pt-4 border-t-2 border-slate-300 space-y-3">
+        <div class="bg-white border-2 border-blueprint-ink rounded-xl p-3.5">
+          <span class="font-fredoka text-xs text-accent-mintDark uppercase block mb-1">
+            ✓ Resumen listo para enviar a @punto.silicio.la.cruz:
+          </span>
+          <pre id="modal-summary-text" class="font-roboto text-xs sm:text-sm text-blueprint-ink whitespace-pre-wrap"></pre>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button type="button" onclick="copyModalSummary()" class="bp-btn min-h-[44px] flex-1 bg-accent-mint text-white font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copiar Texto</span>
+          </button>
+          <a href="https://www.instagram.com/punto.silicio.la.cruz/" target="_blank" rel="noopener noreferrer" class="bp-btn min-h-[44px] flex-1 bg-blueprint-ink text-white font-fredoka text-sm py-2.5 px-3 flex items-center justify-center gap-1.5">
+            <i data-lucide="external-link" class="w-4 h-4 text-accent-yellow"></i>
+            <span>Ir a Instagram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-blueprint-ink text-white border-3 border-accent-yellow rounded-2xl px-4 py-3 shadow-blueprint flex items-center gap-2.5 font-fredoka text-sm">
+      <i data-lucide="check-circle" class="w-5 h-5 text-accent-mintText"></i>
+      <span id="toast-text">Copiado al portapapeles</span>
+    </div>
+  </div>
+
+  <!-- Script principal -->
+  <script defer src="js/app.js"></script>
+</body>
+</html>
