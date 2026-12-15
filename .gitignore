@@ -13,4 +13,22 @@ build/
 plan-backend-supabase.md/
 .gitignore/
 
+# Entornos y secretos
+.env
+.env.*
+*.env
+!.env.example
+
+# Supabase
+supabase/.env
+supabase/.env.*
+supabase/functions/.env
+supabase/functions/.env.*
+supabase/.temp/
+
+# Claves y certificados
+*.key
+*.pem
+*.p12
+*.pfx
 
