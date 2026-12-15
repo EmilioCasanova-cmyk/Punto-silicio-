@@ -416,7 +416,7 @@ function closeContactModal() {
   modal.classList.remove('flex');
 }
 
-function handleFormGenerate(event) {
+async function handleFormGenerate(event) {
   event.preventDefault();
   const name = document.getElementById('modal-name').value.trim();
   const service = document.getElementById('modal-service').value;
@@ -427,6 +427,20 @@ function handleFormGenerate(event) {
   document.getElementById('modal-summary-text').textContent = summary;
   document.getElementById('modal-output-box').classList.remove('hidden');
   copyTextToClipboard(summary, 'Resumen generado y copiado al portapapeles');
+
+  if (window.submitSolicitudContacto) {
+    const page = window.location.pathname.includes('taller')
+      ? 'taller'
+      : window.location.pathname.includes('web')
+        ? 'web'
+        : 'index';
+    await window.submitSolicitudContacto({
+      origen: page,
+      nombre: name,
+      contacto: service.length >= 5 ? service : `${service} (web)`,
+      mensaje: details,
+    });
+  }
 }
 
 function copyModalSummary() {
