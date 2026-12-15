@@ -107,6 +107,8 @@ create policy "Inserción pública de solicitudes"
 on public.solicitudes_contacto for insert
 with check (true);
 
+grant insert on table public.solicitudes_contacto to anon;
+
 -- 5. Tabla: notificaciones_log (observabilidad e idempotencia)
 create table if not exists public.notificaciones_log (
   id uuid primary key default gen_random_uuid(),

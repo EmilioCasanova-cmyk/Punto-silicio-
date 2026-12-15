@@ -434,12 +434,15 @@ async function handleFormGenerate(event) {
       : window.location.pathname.includes('web')
         ? 'web'
         : 'index';
-    await window.submitSolicitudContacto({
+    const result = await window.submitSolicitudContacto({
       origen: page,
       nombre: name,
       contacto: service.length >= 5 ? service : `${service} (web)`,
       mensaje: details,
     });
+    if (result && !result.ok) {
+      showToast('No pudimos registrar tu solicitud; envíanos el resumen por Instagram');
+    }
   }
 }
 
