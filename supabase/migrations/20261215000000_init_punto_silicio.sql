@@ -7,6 +7,7 @@ values ('media-web', 'media-web', true)
 on conflict (id) do nothing;
 
 -- Política de lectura pública para media-web
+drop policy if exists "Lectura pública media-web" on storage.objects;
 create policy "Lectura pública media-web"
 on storage.objects for select
 using (bucket_id = 'media-web');
@@ -24,6 +25,7 @@ create table if not exists public.servicios (
 
 alter table public.servicios enable row level security;
 
+drop policy if exists "Lectura pública de servicios activos" on public.servicios;
 create policy "Lectura pública de servicios activos"
 on public.servicios for select
 using (activo = true);
@@ -58,6 +60,7 @@ begin
 end;
 $$;
 
+drop trigger if exists trg_ordenes_taller_updated_at on public.ordenes_taller;
 create trigger trg_ordenes_taller_updated_at
 before update on public.ordenes_taller
 for each row execute function public.set_updated_at();
@@ -99,6 +102,7 @@ create table if not exists public.solicitudes_contacto (
 
 alter table public.solicitudes_contacto enable row level security;
 
+drop policy if exists "Inserción pública de solicitudes" on public.solicitudes_contacto;
 create policy "Inserción pública de solicitudes"
 on public.solicitudes_contacto for insert
 with check (true);
