@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ../css/input.css -o ../css/tailwind.css --minify"
+  },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5"
