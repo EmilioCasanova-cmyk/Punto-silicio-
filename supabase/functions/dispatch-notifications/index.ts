@@ -7,6 +7,16 @@ const WHATSAPP_TOKEN = Deno.env.get("WHATSAPP_TOKEN") ?? "";
 const WHATSAPP_PHONE_ID = Deno.env.get("WHATSAPP_PHONE_ID") ?? "";
 const ADMIN_EMAIL = Deno.env.get("ADMIN_EMAIL") ?? "contacto@puntosilicio.com";
 const ADMIN_WHATSAPP = Deno.env.get("ADMIN_WHATSAPP") ?? "";
+const WEBHOOK_SECRET = Deno.env.get("WEBHOOK_SECRET") ?? "";
+
+function escapeHtml(str: string): string {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
@@ -89,6 +99,18 @@ async function logAndSend(
 }
 
 Deno.serve(async (req) => {
+  const authHeader = req.headers.get("authorization") ?? "";
+  const webhookHeader = req.headers.get("x-webhook-secret") ?? "";
+  if (
+    !WEBHOOK_SECRET ||
+    (authHeader !== `Bearer ${WEBHOOK_SECRET}` && webhookHeader !== WEBHOOK_SECRET)
+  ) {
+    return new Response(JSON.stringify({ ok: false, error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   try {
     const payload = await req.json();
     const { type, table, record, old_record } = payload;
@@ -103,7 +125,11 @@ Deno.serve(async (req) => {
 
       await Promise.all([
         logAndSend(`${baseId}_email`, "email", ADMIN_EMAIL, () =>
-          sendEmail(ADMIN_EMAIL, "Nueva solicitud en Punto Silicio", `<p>${msg.replace(/\n/g, "<br>")}</p>`),
+          sendEmail(
+            ADMIN_EMAIL,
+            "Nueva solicitud en Punto Silicio",
+            `<p>${escapeHtml(msg).replace(/\n/g, "<br>")}</p>`,
+          ),
         ),
         ADMIN_WHATSAPP
           ? logAndSend(`${baseId}_wa`, "whatsapp", ADMIN_WHATSAPP, () => sendWhatsApp(ADMIN_WHATSAPP, msg))
@@ -118,7 +144,11 @@ Deno.serve(async (req) => {
       await Promise.all([
         record.cliente_email
           ? logAndSend(`${baseId}_email`, "email", record.cliente_email, () =>
-              sendEmail(record.cliente_email, `Actualización de orden ${record.codigo_seguimiento}`, `<p>${msg}</p>`),
+              sendEmail(
+                record.cliente_email,
+                `Actualización de orden ${record.codigo_seguimiento}`,
+                `<p>${escapeHtml(msg)}</p>`,
+              ),
             )
           : Promise.resolve(),
         record.cliente_telefono
