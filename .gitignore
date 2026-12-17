@@ -12,6 +12,7 @@ build/
 .plan/
 plan-backend-supabase.md/
 .gitignore/
+docs/
 
 # Entornos y secretos
 .env

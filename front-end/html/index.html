@@ -2,7 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Punto Silicio La Cruz | Tu conexión directa con la tecnología</title>
 
   <!-- Google Fonts: Inter, Oswald, Fredoka -->
@@ -85,7 +85,7 @@
           <i data-lucide="instagram" class="w-4 h-4 text-accent-yellow"></i>
           <span>@punto.silicio.la.cruz</span>
         </button>
-        <button type="button" onclick="openContactModal('Consulta General')" class="bp-btn min-h-[44px] bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase tracking-wide px-3 sm:px-4 py-2 text-xs sm:text-sm lg:text-base flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+        <button type="button" onclick="openContactModal('Consulta General')" class="bp-btn min-h-[44px] bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase tracking-wide px-2.5 xs:px-3 sm:px-4 py-2 text-[11px] xs:text-xs sm:text-sm lg:text-base flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
           <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
           <span>¡Contáctanos!</span>
         </button>
@@ -97,20 +97,20 @@
     </div>
 
     <!-- Panel Desplegable Móvil (< 768px) -->
-    <nav id="mobile-menu" aria-label="Menú móvil" class="hidden md:hidden border-t border-white/15 bg-blueprint-ink px-4 py-3 space-y-1.5 font-fredoka text-sm">
-      <a href="index.html" aria-current="page" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-accent-yellow text-blueprint-ink font-bold flex items-center gap-2.5">
+    <nav id="mobile-menu" aria-label="Menú móvil" class="hidden md:hidden border-t border-white/15 bg-blueprint-ink px-4 py-3 space-y-2 font-fredoka text-sm">
+      <a href="index.html" aria-current="page" class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-accent-yellow text-blueprint-ink font-bold flex items-center gap-2.5">
         <i data-lucide="home" class="w-4 h-4 shrink-0"></i> Inicio
       </a>
-      <a href="taller.html" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+      <a href="taller.html" class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
         <i data-lucide="wrench" class="w-4 h-4 text-accent-mintText shrink-0"></i> División Técnica
       </a>
-      <a href="web.html" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+      <a href="web.html" class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
         <i data-lucide="code-2" class="w-4 h-4 text-accent-yellow shrink-0"></i> Estudio Web
       </a>
-      <a href="taller.html#diagnostico" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+      <a href="taller.html#diagnostico" class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
         <i data-lucide="cpu" class="w-4 h-4 text-accent-mintText shrink-0"></i> Diagnóstico
       </a>
-      <a href="web.html#laboratorio-web" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
+      <a href="web.html#laboratorio-web" class="min-h-[48px] px-3.5 py-2.5 rounded-xl bg-blueprint/60 text-white hover:text-accent-yellow flex items-center gap-2.5 transition">
         <i data-lucide="sparkles" class="w-4 h-4 text-accent-yellow shrink-0"></i> Reparador Web
       </a>
       <div class="pt-2 mt-2 border-t border-white/15 flex flex-wrap gap-2">
@@ -514,28 +514,47 @@
       <form id="contact-form" onsubmit="handleFormGenerate(event)" class="space-y-4">
         <div>
           <label for="modal-name" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Tu Nombre</label>
-          <input type="text" id="modal-name" required placeholder="Ej. Carlos Méndez" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint" />
+          <input type="text" id="modal-name" required placeholder="Ej. Carlos Méndez" class="w-full min-h-[48px] sm:min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-base sm:text-sm focus:outline-none focus:border-accent-mint" />
+        </div>
+
+        <div>
+          <label for="modal-contact" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Teléfono / WhatsApp</label>
+          <input type="tel" id="modal-contact" required minlength="8" placeholder="Ej. 8888-8888" class="w-full min-h-[48px] sm:min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-base sm:text-sm focus:outline-none focus:border-accent-mint" />
         </div>
 
         <div>
           <label for="modal-service" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">División / Servicio Requerido</label>
-          <select id="modal-service" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint">
-            <option value="Mantenimiento Preventivo Laptop (₡15.000)">Taller: Mantenimiento Preventivo Laptop (₡15.000)</option>
-            <option value="Mantenimiento Preventivo PC de Torre (₡18.000)">Taller: Mantenimiento Preventivo PC de Torre (₡18.000)</option>
-            <option value="Plan de Mantenimiento Preventivo para PYMEs">Taller: Plan de Mantenimiento para Empresas / PYMEs</option>
-            <option value="Diagnóstico Técnico Especializado (₡8.000 abonable)">Taller: Diagnóstico Técnico Especializado (₡8.000)</option>
-            <option value="Reconstrucción de Bisagras / Hardware">Taller: Reconstrucción de Bisagras / Hardware</option>
-            <option value="Optimización de Software / Respaldo">Taller: Optimización de Software / Respaldo</option>
-            <option value="Asesoría para Crear Web / Software de Negocio">Estudio Web: Valorar Web / Software para mi Negocio</option>
-            <option value="Reparación Express HTML / CSS / JS">Estudio Web: Reparación Express HTML / CSS / JS</option>
-            <option value="Desarrollo de Sitio Web / Landing Page">Estudio Web: Desarrollo de Sitio Web / Landing Page</option>
+          <select id="modal-service" class="w-full min-h-[48px] sm:min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-base sm:text-sm focus:outline-none focus:border-accent-mint">
+            <optgroup label="Taller">
+              <option value="Mantenimiento Preventivo Laptop (₡15.000)">Mantenimiento Preventivo Laptop (₡15.000)</option>
+              <option value="Mantenimiento Preventivo PC de Torre (₡18.000)">Mantenimiento Preventivo PC de Torre (₡18.000)</option>
+              <option value="Plan de Mantenimiento Preventivo para PYMEs">Plan de Mantenimiento para Empresas / PYMEs</option>
+              <option value="Diagnóstico Técnico Especializado (₡8.000 abonable)">Diagnóstico Técnico Especializado (₡8.000)</option>
+              <option value="Reconstrucción de Bisagras / Hardware">Reconstrucción de Bisagras / Hardware</option>
+              <option value="Optimización de Software / Respaldo">Optimización de Software / Respaldo</option>
+            </optgroup>
+            <optgroup label="Estudio Web">
+              <option value="Asesoría para Crear Web / Software de Negocio">Valorar Web / Software para mi Negocio</option>
+              <option value="Reparación Express HTML / CSS / JS">Reparación Express HTML / CSS / JS</option>
+              <option value="Desarrollo de Sitio Web / Landing Page">Desarrollo de Sitio Web / Landing Page</option>
+            </optgroup>
             <option value="Consulta General">Consulta General</option>
           </select>
         </div>
 
         <div>
+          <label for="modal-equipment" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Tipo de Equipo</label>
+          <select id="modal-equipment" class="w-full min-h-[48px] sm:min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-base sm:text-sm focus:outline-none focus:border-accent-mint">
+            <option value="Laptop">Laptop</option>
+            <option value="PC de Torre">PC de Torre</option>
+            <option value="Otro equipo">Otro equipo</option>
+            <option value="No aplica (Estudio Web)">No aplica (Estudio Web)</option>
+          </select>
+        </div>
+
+        <div>
           <label for="modal-details" class="font-fredoka text-xs uppercase text-blueprint-ink block mb-1">Detalles del equipo o negocio</label>
-          <textarea id="modal-details" rows="3" required placeholder="Cuéntanos sobre tu equipo, empresa o la idea web que deseas desarrollar..." class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-sm focus:outline-none focus:border-accent-mint"></textarea>
+          <textarea id="modal-details" rows="3" required placeholder="Cuéntanos sobre tu equipo, empresa o la idea web que deseas desarrollar..." class="w-full min-h-[48px] sm:min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-blueprint-ink font-roboto text-base sm:text-sm focus:outline-none focus:border-accent-mint"></textarea>
         </div>
 
         <button type="submit" class="bp-btn min-h-[44px] w-full bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase text-lg py-2.5 px-4 flex items-center justify-center gap-2 cursor-pointer">

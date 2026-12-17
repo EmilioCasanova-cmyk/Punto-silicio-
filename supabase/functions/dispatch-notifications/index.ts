@@ -95,7 +95,11 @@ Deno.serve(async (req) => {
 
     if (table === "solicitudes_contacto" && type === "INSERT") {
       const baseId = `solicitud_${record.id}`;
-      const msg = `Nueva solicitud (${record.origen}): ${record.nombre} - ${record.contacto}\n${record.mensaje}`;
+      const extras = [
+        record.servicio ? `Servicio: ${record.servicio}` : null,
+        record.tipo_equipo ? `Equipo: ${record.tipo_equipo}` : null,
+      ].filter(Boolean).join(" | ");
+      const msg = `Nueva solicitud (${record.origen}): ${record.nombre} - ${record.contacto}${extras ? `\n${extras}` : ""}\n${record.mensaje}`;
 
       await Promise.all([
         logAndSend(`${baseId}_email`, "email", ADMIN_EMAIL, () =>

@@ -15,7 +15,7 @@ window.supabaseClient =
 
 /**
  * Envía una solicitud de contacto a la tabla `solicitudes_contacto`.
- * @param {{ origen: 'index'|'web'|'taller', nombre: string, contacto: string, mensaje: string }} payload
+ * @param {{ origen: 'index'|'web'|'taller', nombre: string, contacto: string, servicio?: string, tipo_equipo?: string|null, mensaje: string }} payload
  */
 window.submitSolicitudContacto = async function (payload) {
   if (!window.supabaseClient) {

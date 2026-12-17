@@ -419,10 +419,14 @@ function closeContactModal() {
 async function handleFormGenerate(event) {
   event.preventDefault();
   const name = document.getElementById('modal-name').value.trim();
+  const contact = document.getElementById('modal-contact').value.trim();
   const service = document.getElementById('modal-service').value;
+  const equipmentEl = document.getElementById('modal-equipment');
+  const equipment = equipmentEl ? equipmentEl.value : null;
   const details = document.getElementById('modal-details').value.trim();
 
-  const summary = `Hola @punto.silicio.la.cruz 👋\nNombre: ${name}\nServicio: ${service}\nDetalle: ${details}\nUbicación: La Cruz, Guanacaste`;
+  const equipmentLine = equipment ? `\nEquipo: ${equipment}` : '';
+  const summary = `Hola @punto.silicio.la.cruz 👋\nNombre: ${name}\nTeléfono: ${contact}\nServicio: ${service}${equipmentLine}\nDetalle: ${details}\nUbicación: La Cruz, Guanacaste`;
 
   document.getElementById('modal-summary-text').textContent = summary;
   document.getElementById('modal-output-box').classList.remove('hidden');
@@ -437,7 +441,9 @@ async function handleFormGenerate(event) {
     const result = await window.submitSolicitudContacto({
       origen: page,
       nombre: name,
-      contacto: service.length >= 5 ? service : `${service} (web)`,
+      contacto: contact,
+      servicio: service,
+      tipo_equipo: equipment,
       mensaje: details,
     });
     if (result && !result.ok) {
@@ -495,3 +501,19 @@ if (contactModalEl) {
     }
   });
 }
+
+// Cerrar menú móvil al tocar fuera del header o al elegir un enlace
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!menu || menu.classList.contains('hidden')) return;
+
+  const clickedLink = e.target.closest('#mobile-menu a');
+  const clickedInsideHeader = e.target.closest('header');
+  if (clickedLink || !clickedInsideHeader) {
+    menu.classList.add('hidden');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.getElementById('mobile-menu-icon-open')?.classList.remove('hidden');
+    document.getElementById('mobile-menu-icon-close')?.classList.add('hidden');
+  }
+});

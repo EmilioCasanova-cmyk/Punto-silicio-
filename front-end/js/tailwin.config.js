@@ -6,6 +6,9 @@
 tailwind.config = {
   theme: {
     extend: {
+      screens: {
+        xs: '360px',
+      },
       borderWidth: {
         3: '3px',
       },
