@@ -65,11 +65,15 @@ function createAppHarness({ pathname = "/index.html", submitResult = { ok: true,
   makeEl("contact-modal");
 
   const submittedPayloads = [];
+  let copyCalled = false;
   const documentMock = {
     getElementById: (id) => elements.get(id) ?? null,
     createElement: (tag) => makeEl(null, { tagName: tag }),
     body: { appendChild: () => {}, removeChild: () => {} },
-    execCommand: () => true,
+    execCommand: () => {
+      copyCalled = true;
+      return true;
+    },
     addEventListener: () => {},
   };
 
@@ -92,7 +96,7 @@ function createAppHarness({ pathname = "/index.html", submitResult = { ok: true,
   };
 
   vm.runInNewContext(code, context);
-  return { context, elements, submittedPayloads };
+  return { context, elements, submittedPayloads, wasCopied: () => copyCalled };
 }
 
 test("supabase-client devuelve { ok: false, error } ante rechazo de red sin lanzar excepción", async () => {
@@ -139,7 +143,7 @@ test("consultarOrdenTaller maneja entradas vacías o nulas devolviendo data: nul
 });
 
 test("handleFormGenerate escribe resumen en textContent y detecta origen según pathname", async () => {
-  const { context, elements, submittedPayloads } = createAppHarness({
+  const { context, elements, submittedPayloads, wasCopied } = createAppHarness({
     pathname: "/taller.html",
   });
 
@@ -151,11 +155,13 @@ test("handleFormGenerate escribe resumen en textContent y detecta origen según 
   });
 
   assert.equal(prevented, true);
+  assert.equal(wasCopied(), false);
   assert.match(elements.get("modal-summary-text").textContent, /<script>alert\(1\)<\/script>/);
   assert.equal(submittedPayloads.length, 1);
   assert.equal(submittedPayloads[0].origen, "taller");
   assert.equal(submittedPayloads[0].nombre, "Ana <script>alert(1)</script>");
   assert.equal(elements.get("action-status-title").textContent, "Solicitud enviada");
+  assert.equal(elements.get("action-status-message").textContent, "Tu solicitud fue enviada.");
   assert.equal(elements.get("action-status-badge").textContent, "HTTP 201");
 });
 

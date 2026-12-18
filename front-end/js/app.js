@@ -439,7 +439,6 @@ async function handleFormGenerate(event) {
 
   document.getElementById('modal-summary-text').textContent = summary;
   document.getElementById('modal-output-box').classList.remove('hidden');
-  copyTextToClipboard(summary, 'Resumen generado y copiado al portapapeles');
 
   if (window.submitSolicitudContacto) {
     isSubmittingContacto = true;
@@ -460,7 +459,7 @@ async function handleFormGenerate(event) {
       if (result?.ok) {
         showActionModal({
           title: 'Solicitud enviada',
-          message: 'Tu solicitud fue registrada correctamente y copiada al portapapeles.',
+          message: 'Tu solicitud fue enviada.',
           httpStatus: result.status ?? 201,
           ok: true,
         });
@@ -545,27 +544,28 @@ function showActionModal({ title, message, httpStatus, ok }) {
     modal.id = 'action-status-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center p-4 bg-blueprint-ink/80 backdrop-blur-sm';
+    modal.setAttribute('aria-labelledby', 'action-status-title');
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-blueprint-ink/80 backdrop-blur-sm';
 
     const card = document.createElement('div');
-    card.className = 'bg-white border-4 border-blueprint-ink rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4';
+    card.className = 'bp-card bg-accent-card text-blueprint-ink w-full max-w-md p-4 sm:p-6 lg:p-8 relative max-h-[90dvh] overflow-y-auto space-y-4';
 
     const badge = document.createElement('span');
     badge.id = 'action-status-badge';
 
     const heading = document.createElement('h3');
     heading.id = 'action-status-title';
-    heading.className = 'font-oswald text-2xl uppercase text-blueprint-ink';
+    heading.className = 'font-oswald text-2xl sm:text-3xl uppercase text-blueprint-ink leading-tight';
 
     const body = document.createElement('p');
     body.id = 'action-status-message';
-    body.className = 'font-roboto text-sm text-slate-700';
+    body.className = 'font-roboto text-sm sm:text-base text-slate-700 leading-relaxed';
 
     const closeBtn = document.createElement('button');
     closeBtn.id = 'action-status-close';
     closeBtn.type = 'button';
     closeBtn.textContent = 'Entendido';
-    closeBtn.className = 'w-full py-2.5 rounded-xl font-fredoka text-sm bg-blueprint text-white border-2 border-blueprint-ink';
+    closeBtn.className = 'bp-btn min-h-[48px] w-full bg-accent-yellow hover:bg-accent-yellowHover text-blueprint-ink font-oswald uppercase text-lg py-2.5 px-4 flex items-center justify-center cursor-pointer';
 
     const close = () => {
       modal.classList.add('hidden');
@@ -590,14 +590,15 @@ function showActionModal({ title, message, httpStatus, ok }) {
   const badge = document.getElementById('action-status-badge');
   badge.textContent = formatHttpStatusLabel(httpStatus);
   badge.className = ok
-    ? 'inline-block px-3 py-1 rounded-full text-xs font-fredoka bg-accent-mint/20 text-accent-mintDark border border-accent-mint'
-    : 'inline-block px-3 py-1 rounded-full text-xs font-fredoka bg-red-100 text-red-700 border border-red-400';
+    ? 'inline-block px-3 py-1 rounded-full text-xs font-fredoka uppercase bg-accent-mint/20 text-accent-mintDark border-2 border-accent-mint'
+    : 'inline-block px-3 py-1 rounded-full text-xs font-fredoka uppercase bg-red-400 text-white border-2 border-blueprint-ink';
 
   document.getElementById('action-status-title').textContent = title;
   document.getElementById('action-status-message').textContent = message;
 
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  document.getElementById('action-status-close')?.focus?.();
 }
 
 // Cerrar modal al hacer clic fuera de la tarjeta
