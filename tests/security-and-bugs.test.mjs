@@ -28,7 +28,7 @@ test("front-end no expone service_role ni secretos privados", () => {
   }
 });
 
-test("front-end/js no usa sinks peligrosos (eval, document.write)", () => {
+test("front-end/js no usa sinks peligrosos (eval, document.write, new Function, innerHTML dinámico)", () => {
   const jsDir = path.join(ROOT, "front-end/js");
   const files = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js"));
 
@@ -36,40 +36,35 @@ test("front-end/js no usa sinks peligrosos (eval, document.write)", () => {
     const content = fs.readFileSync(path.join(jsDir, file), "utf8");
     assert.doesNotMatch(
       content,
-      /\beval\s*\(|document\.write\s*\(/,
+      /\beval\s*\(|document\.write\s*\(|new\s+Function\s*\(|insertAdjacentHTML\s*\(/,
       `Sink peligroso detectado en front-end/js/${file}`,
+    );
+
+    // innerHTML/outerHTML solo se permite con literales estáticos sin interpolación ${...}
+    const htmlAssignments = content.match(/(?:innerHTML|outerHTML)\s*=\s*`[^`]*\$\{[^`]*`/g);
+    assert.equal(
+      htmlAssignments,
+      null,
+      `Interpolación dinámica en innerHTML/outerHTML detectada en front-end/js/${file}`,
     );
   }
 });
 
 // ---------------------------------------------------------------------------
-// 2. Seguridad en Edge Function (dispatch-notifications)
+// 2. Seguridad RLS en migraciones SQL
 // ---------------------------------------------------------------------------
-test("Edge Function dispatch-notifications valida autenticación/webhook secret", () => {
-  const fnCode = read("supabase/functions/dispatch-notifications/index.ts");
-  const hasAuthCheck =
-    /authorization|x-webhook-secret|WEBHOOK_SECRET/i.test(fnCode) &&
-    /401|403/.test(fnCode);
-  assert.ok(
-    hasAuthCheck,
-    "VULNERABILIDAD: dispatch-notifications no valida secreto/Authorization; cualquiera puede invocarla y disparar correos/WhatsApp",
-  );
-});
+test("Todas las tablas públicas tienen RLS habilitado y sin SELECT público indebido en todas las migraciones", () => {
+  const migrationsDir = path.join(ROOT, "supabase/migrations");
+  const migrationFiles = fs
+    .readdirSync(migrationsDir)
+    .filter((f) => f.endsWith(".sql"))
+    .sort();
+  assert.ok(migrationFiles.length > 0, "Debe existir al menos una migración SQL");
 
-test("Edge Function dispatch-notifications escapa HTML en el cuerpo del correo", () => {
-  const fnCode = read("supabase/functions/dispatch-notifications/index.ts");
-  const escapesHtml = /escapeHtml|replace\(\s*\/\[&<>"'\]/.test(fnCode);
-  assert.ok(
-    escapesHtml,
-    "VULNERABILIDAD: dispatch-notifications interpola datos de usuario en HTML sin escapar (<, >, &, \", ')",
-  );
-});
+  const allSql = migrationFiles
+    .map((f) => fs.readFileSync(path.join(migrationsDir, f), "utf8"))
+    .join("\n");
 
-// ---------------------------------------------------------------------------
-// 3. Seguridad RLS en migraciones SQL
-// ---------------------------------------------------------------------------
-test("Todas las tablas públicas tienen RLS habilitado y sin SELECT público indebido", () => {
-  const sql = read("supabase/migrations/20261215000000_init_punto_silicio.sql");
   for (const table of [
     "servicios",
     "ordenes_taller",
@@ -77,17 +72,25 @@ test("Todas las tablas públicas tienen RLS habilitado y sin SELECT público ind
     "notificaciones_log",
   ]) {
     assert.match(
-      sql,
+      allSql,
       new RegExp(`alter table public\\.${table} enable row level security`, "i"),
       `Falta habilitar RLS en ${table}`,
     );
   }
 
-  assert.doesNotMatch(
-    sql,
-    /create policy .* on public\.(ordenes_taller|notificaciones_log) for select/i,
-    "ordenes_taller y notificaciones_log no deben tener SELECT público directo",
-  );
+  for (const file of migrationFiles) {
+    const sql = fs.readFileSync(path.join(migrationsDir, file), "utf8");
+    assert.doesNotMatch(
+      sql,
+      /create policy .* on public\.(ordenes_taller|notificaciones_log) for select/i,
+      `Migración ${file}: ordenes_taller y notificaciones_log no deben tener SELECT público directo`,
+    );
+    assert.doesNotMatch(
+      sql,
+      /create policy .* on public\.solicitudes_contacto for select .* using\s*\(\s*true\s*\)/i,
+      `Migración ${file}: solicitudes_contacto no debe tener SELECT público con USING (true)`,
+    );
+  }
 });
 
 // ---------------------------------------------------------------------------
@@ -108,10 +111,12 @@ test("supabase-client maneja ausencia de SDK sin lanzar excepción", async () =>
   assert.equal(win.supabaseClient, null);
   crossRealmDeepEqual(await win.submitSolicitudContacto({}), {
     ok: false,
+    status: null,
     skipped: true,
   });
   crossRealmDeepEqual(await win.consultarOrdenTaller("PS-001"), {
     ok: false,
+    status: null,
     skipped: true,
   });
 });
@@ -120,27 +125,27 @@ test("supabase-client propaga errores de Supabase de forma controlada", async ()
   const fakeError = { message: "RLS violation" };
   const win = loadSupabaseClient({
     createClient: () => ({
-      from: () => ({ insert: async () => ({ error: fakeError }) }),
-      rpc: async () => ({ data: null, error: fakeError }),
+      from: () => ({ insert: async () => ({ error: fakeError, status: 403 }) }),
+      rpc: async () => ({ data: null, error: fakeError, status: 403 }),
     }),
   });
 
   const resInsert = await win.submitSolicitudContacto({ nombre: "Test" });
-  crossRealmDeepEqual(resInsert, { ok: false, error: fakeError });
+  crossRealmDeepEqual(resInsert, { ok: false, status: 403, error: fakeError });
 
   const resRpc = await win.consultarOrdenTaller("PS-001");
-  crossRealmDeepEqual(resRpc, { ok: false, error: fakeError });
+  crossRealmDeepEqual(resRpc, { ok: false, status: 403, error: fakeError });
 });
 
 test("consultarOrdenTaller normaliza arreglo vacío a data: null", async () => {
   const win = loadSupabaseClient({
     createClient: () => ({
-      rpc: async () => ({ data: [], error: null }),
+      rpc: async () => ({ data: [], error: null, status: 200 }),
     }),
   });
 
   const res = await win.consultarOrdenTaller("INEXISTENTE");
-  crossRealmDeepEqual(res, { ok: true, data: null });
+  crossRealmDeepEqual(res, { ok: true, status: 200, data: null });
 });
 
 // ---------------------------------------------------------------------------

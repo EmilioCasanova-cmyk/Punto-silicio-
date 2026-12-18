@@ -416,14 +416,23 @@ function closeContactModal() {
   modal.classList.remove('flex');
 }
 
+let isSubmittingContacto = false;
+
 async function handleFormGenerate(event) {
   event.preventDefault();
+  if (isSubmittingContacto) return;
+
   const name = document.getElementById('modal-name').value.trim();
   const contact = document.getElementById('modal-contact').value.trim();
   const service = document.getElementById('modal-service').value;
   const equipmentEl = document.getElementById('modal-equipment');
   const equipment = equipmentEl ? equipmentEl.value : null;
   const details = document.getElementById('modal-details').value.trim();
+
+  if (name.length < 2 || contact.length < 5 || details.length < 5) {
+    showToast('Completa nombre (mín. 2), contacto (mín. 5) y detalle (mín. 5)');
+    return;
+  }
 
   const equipmentLine = equipment ? `\nEquipo: ${equipment}` : '';
   const summary = `Hola @punto.silicio.la.cruz 👋\nNombre: ${name}\nTeléfono: ${contact}\nServicio: ${service}${equipmentLine}\nDetalle: ${details}\nUbicación: La Cruz, Guanacaste`;
@@ -433,21 +442,52 @@ async function handleFormGenerate(event) {
   copyTextToClipboard(summary, 'Resumen generado y copiado al portapapeles');
 
   if (window.submitSolicitudContacto) {
-    const page = window.location.pathname.includes('taller')
-      ? 'taller'
-      : window.location.pathname.includes('web')
-        ? 'web'
-        : 'index';
-    const result = await window.submitSolicitudContacto({
-      origen: page,
-      nombre: name,
-      contacto: contact,
-      servicio: service,
-      tipo_equipo: equipment,
-      mensaje: details,
-    });
-    if (result && !result.ok) {
-      showToast('No pudimos registrar tu solicitud; envíanos el resumen por Instagram');
+    isSubmittingContacto = true;
+    try {
+      const page = window.location.pathname.includes('taller')
+        ? 'taller'
+        : window.location.pathname.includes('web')
+          ? 'web'
+          : 'index';
+      const result = await window.submitSolicitudContacto({
+        origen: page,
+        nombre: name,
+        contacto: contact,
+        servicio: service,
+        tipo_equipo: equipment,
+        mensaje: details,
+      });
+      if (result?.ok) {
+        showActionModal({
+          title: 'Solicitud enviada',
+          message: 'Tu solicitud fue registrada correctamente y copiada al portapapeles.',
+          httpStatus: result.status ?? 201,
+          ok: true,
+        });
+      } else if (result?.skipped) {
+        showActionModal({
+          title: 'Resumen copiado',
+          message: 'El registro en servidor no está activo; envíanos el resumen por Instagram.',
+          httpStatus: null,
+          ok: true,
+        });
+      } else {
+        showActionModal({
+          title: 'No se pudo enviar',
+          message: 'No pudimos registrar tu solicitud; envíanos el resumen por Instagram.',
+          httpStatus: result?.status ?? 0,
+          ok: false,
+        });
+      }
+    } catch (err) {
+      showActionModal({
+        title: 'No se pudo enviar',
+        message: 'No pudimos registrar tu solicitud; envíanos el resumen por Instagram.',
+        httpStatus: 0,
+        ok: false,
+      });
+    } finally {
+      isSubmittingContacto = false;
     }
   }
 }
@@ -490,6 +530,74 @@ function showToast(message) {
     toast.classList.add('translate-y-24', 'opacity-0');
     toast.classList.remove('translate-y-0', 'opacity-100');
   }, 3200);
+}
+
+function formatHttpStatusLabel(httpStatus) {
+  if (httpStatus === 0) return 'Sin conexión (HTTP 0)';
+  if (typeof httpStatus === 'number') return `HTTP ${httpStatus}`;
+  return 'Modo local';
+}
+
+function showActionModal({ title, message, httpStatus, ok }) {
+  let modal = document.getElementById('action-status-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'action-status-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center p-4 bg-blueprint-ink/80 backdrop-blur-sm';
+
+    const card = document.createElement('div');
+    card.className = 'bg-white border-4 border-blueprint-ink rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4';
+
+    const badge = document.createElement('span');
+    badge.id = 'action-status-badge';
+
+    const heading = document.createElement('h3');
+    heading.id = 'action-status-title';
+    heading.className = 'font-oswald text-2xl uppercase text-blueprint-ink';
+
+    const body = document.createElement('p');
+    body.id = 'action-status-message';
+    body.className = 'font-roboto text-sm text-slate-700';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.id = 'action-status-close';
+    closeBtn.type = 'button';
+    closeBtn.textContent = 'Entendido';
+    closeBtn.className = 'w-full py-2.5 rounded-xl font-fredoka text-sm bg-blueprint text-white border-2 border-blueprint-ink';
+
+    const close = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+    });
+
+    card.appendChild(badge);
+    card.appendChild(heading);
+    card.appendChild(body);
+    card.appendChild(closeBtn);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+  }
+
+  const badge = document.getElementById('action-status-badge');
+  badge.textContent = formatHttpStatusLabel(httpStatus);
+  badge.className = ok
+    ? 'inline-block px-3 py-1 rounded-full text-xs font-fredoka bg-accent-mint/20 text-accent-mintDark border border-accent-mint'
+    : 'inline-block px-3 py-1 rounded-full text-xs font-fredoka bg-red-100 text-red-700 border border-red-400';
+
+  document.getElementById('action-status-title').textContent = title;
+  document.getElementById('action-status-message').textContent = message;
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
 }
 
 // Cerrar modal al hacer clic fuera de la tarjeta

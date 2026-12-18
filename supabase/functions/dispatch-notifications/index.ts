@@ -82,19 +82,29 @@ async function logAndSend(
 ) {
   const { data: existing } = await supabase
     .from("notificaciones_log")
-    .select("id")
+    .select("id, estado, intentos")
     .eq("evento_id", eventoId)
     .maybeSingle();
 
-  if (existing) return; // Idempotencia: ya procesado
+  if (existing?.estado === "enviado") return; // Idempotencia: ya enviado
 
   const result = await sender();
+  const logPayload = {
+    estado: result.ok ? "enviado" : "fallido",
+    error_detalle: result.error ?? null,
+    intentos: (existing?.intentos ?? 0) + 1,
+  };
+
+  if (existing) {
+    await supabase.from("notificaciones_log").update(logPayload).eq("id", existing.id);
+    return;
+  }
+
   await supabase.from("notificaciones_log").insert({
     evento_id: eventoId,
     canal,
     destinatario,
-    estado: result.ok ? "enviado" : "fallido",
-    error_detalle: result.error ?? null,
+    ...logPayload,
   });
 }
 
@@ -137,7 +147,12 @@ Deno.serve(async (req) => {
       ]);
     }
 
-    if (table === "ordenes_taller" && type === "UPDATE" && record.estado !== old_record?.estado) {
+    if (
+      table === "ordenes_taller" &&
+      type === "UPDATE" &&
+      record?.estado &&
+      record.estado !== old_record?.estado
+    ) {
       const baseId = `orden_${record.id}_${record.estado}`;
       const msg = `Hola ${record.cliente_nombre}, tu equipo (${record.equipo}) con código ${record.codigo_seguimiento} cambió a estado: ${record.estado.toUpperCase()}.`;
 

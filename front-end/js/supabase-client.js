@@ -20,19 +20,24 @@ window.supabaseClient =
 window.submitSolicitudContacto = async function (payload) {
   if (!window.supabaseClient) {
     console.warn('Supabase no configurado: falta SUPABASE_ANON_KEY en js/supabase-client.js');
-    return { ok: false, skipped: true };
+    return { ok: false, status: null, skipped: true };
   }
 
-  const { error } = await window.supabaseClient
-    .from('solicitudes_contacto')
-    .insert([payload]);
+  try {
+    const { error, status } = await window.supabaseClient
+      .from('solicitudes_contacto')
+      .insert([payload]);
 
-  if (error) {
-    console.error('Error al guardar solicitud en Supabase:', error);
-    return { ok: false, error };
+    if (error) {
+      console.error('Error al guardar solicitud en Supabase:', error);
+      return { ok: false, status: status ?? error?.status ?? 500, error };
+    }
+
+    return { ok: true, status: status ?? 201 };
+  } catch (error) {
+    console.error('Error de red al guardar solicitud en Supabase:', error);
+    return { ok: false, status: 0, error };
   }
-
-  return { ok: true };
 };
 
 /**
@@ -41,17 +46,22 @@ window.submitSolicitudContacto = async function (payload) {
  */
 window.consultarOrdenTaller = async function (codigo) {
   if (!window.supabaseClient) {
-    return { ok: false, skipped: true };
+    return { ok: false, status: null, skipped: true };
   }
 
-  const { data, error } = await window.supabaseClient.rpc('consultar_orden', {
-    codigo,
-  });
+  try {
+    const { data, error, status } = await window.supabaseClient.rpc('consultar_orden', {
+      codigo,
+    });
 
-  if (error) {
-    console.error('Error al consultar orden:', error);
-    return { ok: false, error };
+    if (error) {
+      console.error('Error al consultar orden:', error);
+      return { ok: false, status: status ?? error?.status ?? 500, error };
+    }
+
+    return { ok: true, status: status ?? 200, data: data && data[0] ? data[0] : null };
+  } catch (error) {
+    console.error('Error de red al consultar orden:', error);
+    return { ok: false, status: 0, error };
   }
-
-  return { ok: true, data: data && data[0] ? data[0] : null };
 };
