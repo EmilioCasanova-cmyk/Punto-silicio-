@@ -1,0 +1,8 @@
+{
+  "appId": "com.puntosilicio.admin",
+  "appName": "Punto Silicio Admin",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

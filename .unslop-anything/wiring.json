@@ -1,0 +1,1175 @@
+{
+  "version": 1,
+  "targets": [
+    "front-end/html/index.html",
+    "front-end/html/taller.html",
+    "front-end/html/web.html",
+    "front-end/js/app.js"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "front-end/html/index.html",
+      "file": "front-end/html/index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com",
+      "line": 9,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.gstatic.com",
+      "line": 10,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap",
+      "line": 11,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "../css/tailwind.css",
+      "line": 14,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "../css/style.css",
+      "line": 17,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 35,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 64,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 67,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 70,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html#diagnostico",
+      "line": 73,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html#laboratorio-web",
+      "line": 76,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 100,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 103,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 106,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html#diagnostico",
+      "line": 109,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html#laboratorio-web",
+      "line": 112,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 120,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 158,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 162,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 306,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html#diagnostico",
+      "line": 310,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 352,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 438,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 476,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 577,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 83,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 87,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleMobileMenu",
+      "line": 91,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 116,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 356,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 434,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 480,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeContactModal",
+      "line": 499,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onsubmit handleFormGenerate",
+      "line": 513,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyModalSummary",
+      "line": 573,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "tsparticles",
+      "line": 29,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-btn",
+      "line": 91,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-icon-open",
+      "line": 92,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-icon-close",
+      "line": 93,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu",
+      "line": 99,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "inicio",
+      "line": 132,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "contact-modal",
+      "line": 497,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "contact-form",
+      "line": 513,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-name",
+      "line": 516,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-contact",
+      "line": 521,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-service",
+      "line": 526,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-equipment",
+      "line": 546,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-details",
+      "line": 556,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-output-box",
+      "line": 565,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-summary-text",
+      "line": 570,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast-banner",
+      "line": 587,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast-text",
+      "line": 590,
+      "file": "front-end/html/index.html"
+    },
+    {
+      "kind": "file",
+      "value": "front-end/html/taller.html",
+      "file": "front-end/html/taller.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com",
+      "line": 9,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.gstatic.com",
+      "line": 10,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap",
+      "line": 11,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "../css/tailwind.css",
+      "line": 14,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "../css/style.css",
+      "line": 17,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 35,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 64,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 67,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 70,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "#diagnostico",
+      "line": 73,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html#laboratorio-web",
+      "line": 76,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 100,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 103,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 106,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "#diagnostico",
+      "line": 109,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html#laboratorio-web",
+      "line": 112,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 120,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 704,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 742,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 835,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 83,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 87,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleMobileMenu",
+      "line": 91,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 116,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 249,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 309,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 331,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 398,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 421,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 447,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 470,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick selectSimDevice",
+      "line": 498,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick selectSimDevice",
+      "line": 502,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick selectSimSymptom",
+      "line": 514,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick selectSimSymptom",
+      "line": 518,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick selectSimSymptom",
+      "line": 522,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick selectSimSymptom",
+      "line": 526,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyDiagnosticMessage",
+      "line": 562,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick sendDiagnosticToModal",
+      "line": 566,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 617,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 646,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 675,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 700,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 746,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeContactModal",
+      "line": 765,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onsubmit handleFormGenerate",
+      "line": 779,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyModalSummary",
+      "line": 831,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "tsparticles",
+      "line": 29,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-btn",
+      "line": 91,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-icon-open",
+      "line": 92,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-icon-close",
+      "line": 93,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu",
+      "line": 99,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "division-taller",
+      "line": 132,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "diagnostico",
+      "line": 478,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "sim-device-group",
+      "line": 497,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "sim-symptom-group",
+      "line": 513,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "sim-time-badge",
+      "line": 539,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "sim-plan-title",
+      "line": 544,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "sim-plan-price",
+      "line": 547,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "sim-plan-desc",
+      "line": 550,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "sim-ready-message",
+      "line": 556,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "empresas-pymes",
+      "line": 576,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "contact-modal",
+      "line": 763,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "contact-form",
+      "line": 779,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-name",
+      "line": 782,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-contact",
+      "line": 787,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-service",
+      "line": 792,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-equipment",
+      "line": 805,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-details",
+      "line": 814,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-output-box",
+      "line": 823,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-summary-text",
+      "line": 828,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast-banner",
+      "line": 845,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast-text",
+      "line": 848,
+      "file": "front-end/html/taller.html"
+    },
+    {
+      "kind": "file",
+      "value": "front-end/html/web.html",
+      "file": "front-end/html/web.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com",
+      "line": 9,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.gstatic.com",
+      "line": 10,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap",
+      "line": 11,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "../css/tailwind.css",
+      "line": 14,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "../css/style.css",
+      "line": 17,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 35,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 64,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 67,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 70,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html#diagnostico",
+      "line": 73,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "#laboratorio-web",
+      "line": 76,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 100,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html",
+      "line": 103,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "web.html",
+      "line": 106,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "taller.html#diagnostico",
+      "line": 109,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "#laboratorio-web",
+      "line": 112,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 120,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 531,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 561,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 599,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/punto.silicio.la.cruz/",
+      "line": 680,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 83,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 87,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleMobileMenu",
+      "line": 91,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 116,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 226,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 265,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setWebLabState",
+      "line": 343,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setWebLabState",
+      "line": 346,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 394,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 441,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 472,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 503,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 527,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 557,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyInstagram",
+      "line": 603,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeContactModal",
+      "line": 622,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onsubmit handleFormGenerate",
+      "line": 636,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick copyModalSummary",
+      "line": 676,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "tsparticles",
+      "line": 29,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-btn",
+      "line": 91,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-icon-open",
+      "line": 92,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu-icon-close",
+      "line": 93,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-menu",
+      "line": 99,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "division-web",
+      "line": 132,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "etapas-web",
+      "line": 274,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "laboratorio-web",
+      "line": 331,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "btn-lab-before",
+      "line": 343,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "btn-lab-after",
+      "line": 346,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "lab-url-bar",
+      "line": 360,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "lab-status-pill",
+      "line": 363,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "lab-browser-canvas",
+      "line": 368,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "lab-diag-heading",
+      "line": 376,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "lab-lighthouse-score",
+      "line": 379,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "lab-code-details",
+      "line": 385,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "contact-modal",
+      "line": 620,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "contact-form",
+      "line": 636,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-name",
+      "line": 639,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-contact",
+      "line": 644,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-service",
+      "line": 649,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-details",
+      "line": 659,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-output-box",
+      "line": 668,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "modal-summary-text",
+      "line": 673,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast-banner",
+      "line": 690,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast-text",
+      "line": 693,
+      "file": "front-end/html/web.html"
+    },
+    {
+      "kind": "file",
+      "value": "front-end/js/app.js",
+      "file": "front-end/js/app.js",
+      "line": 1
+    }
+  ]
+}

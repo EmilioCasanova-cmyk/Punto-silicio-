@@ -610,19 +610,3 @@ if (contactModalEl) {
     }
   });
 }
-
-// Cerrar menú móvil al tocar fuera del header o al elegir un enlace
-document.addEventListener('click', (e) => {
-  const menu = document.getElementById('mobile-menu');
-  const btn = document.getElementById('mobile-menu-btn');
-  if (!menu || menu.classList.contains('hidden')) return;
-
-  const clickedLink = e.target.closest('#mobile-menu a');
-  const clickedInsideHeader = e.target.closest('header');
-  if (clickedLink || !clickedInsideHeader) {
-    menu.classList.add('hidden');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-    document.getElementById('mobile-menu-icon-open')?.classList.remove('hidden');
-    document.getElementById('mobile-menu-icon-close')?.classList.add('hidden');
-  }
-});

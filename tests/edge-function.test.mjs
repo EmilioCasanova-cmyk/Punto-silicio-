@@ -7,21 +7,23 @@ import { stripTypeScriptTypes } from "node:module";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
+function loadEdgeCode(relEntryPath) {
+  const notifyTs = fs
+    .readFileSync(path.join(ROOT, "supabase/functions/_shared/notify.ts"), "utf8")
+    .replace(/^export\s+/gm, "");
+  const entryTs = fs
+    .readFileSync(path.join(ROOT, relEntryPath), "utf8")
+    .replace(/^import\s+\{\s*createClient\s*\}\s+from\s+["'][^"']+["'];?\s*/m, "")
+    .replace(/^import\s+\{[^}]+\}\s+from\s+["']\.\.\/_shared\/notify\.ts["'];?\s*/m, "");
+  return stripTypeScriptTypes(`${notifyTs}\n${entryTs}`);
+}
+
 function loadEdgeHandler({
   env = {},
   existingLog = null,
   fetchImpl = async () => ({ ok: true, text: async () => "" }),
 } = {}) {
-  const tsCode = fs.readFileSync(
-    path.join(ROOT, "supabase/functions/dispatch-notifications/index.ts"),
-    "utf8",
-  );
-  // Eliminar import ESM de Deno y transpilar tipos TS a JS ejecutable en Node
-  const withoutImport = tsCode.replace(
-    /^import\s+\{\s*createClient\s*\}\s+from\s+["'][^"']+["'];?\s*/m,
-    "",
-  );
-  const jsCode = stripTypeScriptTypes(withoutImport);
+  const jsCode = loadEdgeCode("supabase/functions/dispatch-notifications/index.ts");
 
   const insertedLogs = [];
   const updatedLogs = [];
@@ -288,4 +290,149 @@ test("dispatch-notifications respeta idempotencia si ya fue enviado y reintenta 
   assert.equal(failedBefore.updatedLogs.length, 1);
   assert.equal(failedBefore.updatedLogs[0].patch.estado, "enviado");
   assert.equal(failedBefore.updatedLogs[0].patch.intentos, 2);
+});
+
+function makeJwt(payload) {
+  const encode = (obj) => Buffer.from(JSON.stringify(obj)).toString("base64url");
+  return `${encode({ alg: "HS256", typ: "JWT" })}.${encode(payload)}.sig`;
+}
+
+function loadRetryHandler({
+  env = {
+    SUPABASE_URL: "https://example.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "service-role",
+  },
+  userResult = { data: { user: { id: "admin-1" } }, error: null },
+  adminRow = { activo: true },
+  logRow = null,
+  solicitudRow = null,
+  fetchImpl = async () => ({ ok: true, text: async () => "" }),
+} = {}) {
+  const jsCode = loadEdgeCode("supabase/functions/retry-notification/index.ts");
+  let capturedHandler = null;
+  const updatedLogs = [];
+
+  const mockSupabase = {
+    auth: {
+      getUser: async () => userResult,
+    },
+    from: (table) => ({
+      select: () => ({
+        eq: () => ({
+          maybeSingle: async () => {
+            if (table === "admin_users") return { data: adminRow, error: null };
+            if (table === "notificaciones_log") return { data: logRow, error: null };
+            if (table === "solicitudes_contacto") return { data: solicitudRow, error: null };
+            return { data: null, error: null };
+          },
+        }),
+      }),
+      update: (patch) => ({
+        eq: async (col, val) => {
+          updatedLogs.push({ col, val, patch });
+          return { error: null };
+        },
+      }),
+    }),
+  };
+
+  const context = {
+    createClient: () => mockSupabase,
+    Deno: {
+      env: { get: (k) => env[k] },
+      serve: (fn) => {
+        capturedHandler = fn;
+      },
+    },
+    fetch: fetchImpl,
+    AbortController,
+    Request,
+    Response,
+    atob: (s) => Buffer.from(s, "base64").toString("binary"),
+    setTimeout,
+    clearTimeout,
+  };
+
+  vm.runInNewContext(jsCode, context);
+  assert.equal(typeof capturedHandler, "function");
+  return { handler: capturedHandler, updatedLogs };
+}
+
+test("retry-notification rechaza peticiones sin JWT válido o sin nivel aal2", async () => {
+  const { handler } = loadRetryHandler();
+
+  // Sin header Authorization
+  const resNoAuth = await handler(
+    new Request("https://fn.local", {
+      method: "POST",
+      body: JSON.stringify({ log_id: "log-1" }),
+    }),
+  );
+  assert.equal(resNoAuth.status, 401);
+
+  // JWT con aal1 (sin MFA)
+  const resAal1 = await handler(
+    new Request("https://fn.local", {
+      method: "POST",
+      headers: { authorization: `Bearer ${makeJwt({ sub: "admin-1", aal: "aal1" })}` },
+      body: JSON.stringify({ log_id: "log-1" }),
+    }),
+  );
+  assert.equal(resAal1.status, 403);
+
+  // JWT inválido según supabase.auth.getUser
+  const { handler: invalidUserHandler } = loadRetryHandler({
+    userResult: { data: { user: null }, error: { message: "Invalid JWT" } },
+  });
+  const resInvalidJwt = await invalidUserHandler(
+    new Request("https://fn.local", {
+      method: "POST",
+      headers: { authorization: `Bearer ${makeJwt({ sub: "admin-1", aal: "aal2" })}` },
+      body: JSON.stringify({ log_id: "log-1" }),
+    }),
+  );
+  assert.equal(resInvalidJwt.status, 403);
+});
+
+test("retry-notification respeta idempotencia y reenvía logs fallidos actualizando intentos", async () => {
+  const fetchCalls = [];
+  const authHeaders = { authorization: `Bearer ${makeJwt({ sub: "admin-1", aal: "aal2" })}` };
+
+  // Ya enviado: devuelve alreadySent sin llamar a fetch
+  const alreadySent = loadRetryHandler({
+    logRow: { id: "log-1", evento_id: "solicitud_req-1", canal: "email", destinatario: "a@b.com", estado: "enviado", intentos: 1 },
+    fetchImpl: async () => {
+      fetchCalls.push("called");
+      return { ok: true, text: async () => "" };
+    },
+  });
+  const resAlready = await alreadySent.handler(
+    new Request("https://fn.local", { method: "POST", headers: authHeaders, body: JSON.stringify({ log_id: "log-1" }) }),
+  );
+  assert.equal(resAlready.status, 200);
+  assert.equal((await resAlready.json()).alreadySent, true);
+  assert.equal(fetchCalls.length, 0);
+
+  // Fallido previo: reenvía e incrementa intentos
+  const failedLog = loadRetryHandler({
+    env: {
+      SUPABASE_URL: "https://example.supabase.co",
+      SUPABASE_SERVICE_ROLE_KEY: "service-role",
+      RESEND_API_KEY: "re_test_key",
+    },
+    logRow: { id: "log-2", evento_id: "solicitud_req-1", canal: "email", destinatario: "a@b.com", estado: "fallido", intentos: 1 },
+    solicitudRow: { origen: "web", nombre: "Ana", contacto: "8888-8888", mensaje: "Ayuda" },
+    fetchImpl: async () => {
+      fetchCalls.push("retried");
+      return { ok: true, text: async () => "" };
+    },
+  });
+  const resRetried = await failedLog.handler(
+    new Request("https://fn.local", { method: "POST", headers: authHeaders, body: JSON.stringify({ log_id: "log-2" }) }),
+  );
+  assert.equal(resRetried.status, 200);
+  assert.equal(fetchCalls.length, 1);
+  assert.equal(failedLog.updatedLogs.length, 1);
+  assert.equal(failedLog.updatedLogs[0].patch.estado, "enviado");
+  assert.equal(failedLog.updatedLogs[0].patch.intentos, 2);
 });

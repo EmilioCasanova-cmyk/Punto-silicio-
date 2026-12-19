@@ -1,0 +1,21 @@
+{
+  "name": "punto-silicio-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App Android de administración para Punto Silicio",
+  "scripts": {
+    "sync:supabase": "cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/js/supabase.min.js",
+    "cap:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:apk:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/camera": "^6.1.0",
+    "@capacitor/core": "^6.2.0",
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

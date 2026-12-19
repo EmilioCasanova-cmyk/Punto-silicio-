@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://kmzahtekrbaysrmzysdp.supabase.co wss://kmzahtekrbaysrmzysdp.supabase.co; img-src 'self' data: blob: https://kmzahtekrbaysrmzysdp.supabase.co;"
+  />
+  <title>Punto Silicio Admin</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- VISTA DE AUTENTICACIÓN (LOGIN + MFA aal2) -->
+  <main id="auth-view" class="auth-view">
+    <div class="auth-card">
+      <div class="brand-badge">PUNTO SILICIO</div>
+      <h1>Panel Administrador</h1>
+      <p class="subtitle">Acceso exclusivo con verificación MFA</p>
+
+      <form id="login-form" class="stack" autocomplete="off">
+        <label class="field">
+          <span>Correo electrónico</span>
+          <input id="login-email" type="email" required placeholder="admin@puntosilicio.com" />
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input id="login-password" type="password" required placeholder="••••••••" />
+        </label>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-block">
+          Continuar
+        </button>
+      </form>
+
+      <form id="mfa-form" class="stack hidden" autocomplete="off">
+        <div class="mfa-notice">
+          Ingresa el código de 6 dígitos de tu app autenticadora (TOTP) para desbloquear el panel.
+        </div>
+        <label class="field">
+          <span>Código MFA (6 dígitos)</span>
+          <input
+            id="mfa-code"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            required
+            placeholder="000000"
+          />
+        </label>
+        <button id="mfa-submit" type="submit" class="btn btn-primary btn-block">
+          Verificar y Entrar
+        </button>
+        <button id="mfa-cancel" type="button" class="btn btn-ghost btn-block">
+          Cambiar cuenta
+        </button>
+      </form>
+
+      <p id="auth-error" class="error-text hidden"></p>
+    </div>
+  </main>
+
+  <!-- VISTA PRINCIPAL DEL PANEL (SOLO VISIBLE CON aal2) -->
+  <div id="app-view" class="app-view hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">Punto Silicio</span>
+        <span class="badge badge-secure">MFA aal2</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-refresh" type="button" class="icon-btn" title="Recargar">↻</button>
+        <button id="btn-logout" type="button" class="btn btn-sm btn-danger">Salir</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- MÓDULO 1: ÓRDENES DE TALLER -->
+      <section id="tab-ordenes" class="tab-panel">
+        <div class="panel-toolbar">
+          <input
+            id="ordenes-search"
+            type="search"
+            class="search-input"
+            placeholder="Buscar código, cliente o equipo..."
+          />
+          <button id="btn-new-orden" type="button" class="btn btn-primary">+ Nueva</button>
+        </div>
+        <div id="ordenes-filters" class="chips-row"></div>
+        <div id="ordenes-list" class="cards-list"></div>
+        <button id="ordenes-load-more" type="button" class="btn btn-ghost btn-block hidden">
+          Cargar más órdenes
+        </button>
+      </section>
+
+      <!-- MÓDULO 2: SOLICITUDES DE CONTACTO -->
+      <section id="tab-solicitudes" class="tab-panel hidden">
+        <div id="solicitudes-filters" class="chips-row"></div>
+        <div id="solicitudes-list" class="cards-list"></div>
+        <button id="solicitudes-load-more" type="button" class="btn btn-ghost btn-block hidden">
+          Cargar más solicitudes
+        </button>
+      </section>
+
+      <!-- MÓDULO 3: SERVICIOS -->
+      <section id="tab-servicios" class="tab-panel hidden">
+        <div class="panel-toolbar">
+          <div id="servicios-filters" class="chips-row"></div>
+          <button id="btn-new-servicio" type="button" class="btn btn-primary">+ Nuevo</button>
+        </div>
+        <div id="servicios-list" class="cards-list"></div>
+      </section>
+
+      <!-- MÓDULO 4: LOGS Y AUDITORÍA -->
+      <section id="tab-logs" class="tab-panel hidden">
+        <div class="subtabs">
+          <button id="subtab-notif" type="button" class="subtab active">Notificaciones</button>
+          <button id="subtab-audit" type="button" class="subtab">Auditoría</button>
+        </div>
+        <div id="logs-list" class="cards-list"></div>
+        <button id="logs-load-more" type="button" class="btn btn-ghost btn-block hidden">
+          Cargar más registros
+        </button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-btn active" data-tab="ordenes">
+        <span class="nav-icon">🔧</span>
+        <span>Órdenes</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="solicitudes">
+        <span class="nav-icon">📩</span>
+        <span>Solicitudes</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="servicios">
+        <span class="nav-icon">⚙️</span>
+        <span>Servicios</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="logs">
+        <span class="nav-icon">📋</span>
+        <span>Logs</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL BOTTOM-SHEET REUTILIZABLE -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Detalle</h2>
+        <button id="modal-close" type="button" class="icon-btn">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <input id="fallback-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
