@@ -33,3 +33,5 @@ supabase/.temp/
 *.p12
 *.pfx
 
+.vercel
+.env*
