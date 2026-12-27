@@ -3,7 +3,8 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node -e \"console.log('Static site ready in front-end/')\"",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:security": "node --test tests/*.test.mjs && npm audit --audit-level=high"
   },
   "devDependencies": {
     "supabase": "^3.6.0"
