@@ -1,0 +1,444 @@
+/* ============================================================
+   Punto Silicio OS — Transiciones (transitions.dev)
+   Portado de .agents/skills/transitions-dev con los tokens de
+   motion.css. Se carga después de retro-os.css para afinar los
+   componentes existentes sin duplicar su layout.
+   ============================================================ */
+
+:root {
+  /* Modal (06-modal) */
+  --modal-open-dur: var(--motion-overlay-enter);
+  --modal-close-dur: var(--motion-overlay-exit);
+  --modal-scale: var(--scale-large);
+  --modal-ease: var(--motion-ease);
+
+  /* Toast (22-toast) */
+  --toast-open: var(--motion-toast-enter);
+  --toast-close: var(--motion-toast-exit);
+  --toast-distance: 16px;
+  --toast-blur: var(--blur-small);
+  --toast-scale: var(--scale-medium);
+  --toast-ease: var(--motion-ease);
+
+  /* Botones (39-button-press-and-hover) */
+  --press-hover-in: var(--motion-hover-in);
+  --press-hover-out: var(--motion-hover-out);
+  --press-dur: var(--motion-press);
+  --press-release: var(--motion-release);
+  --press-scale: var(--motion-press-scale);
+  --press-icon-scale: var(--motion-press-scale-icon);
+  --press-ease: var(--motion-ease);
+
+  /* Copiar (53-copy-to-clipboard) */
+  --copy-dur: 300ms;
+  --copy-scale: 0.25;
+  --copy-blur: 4px;
+  --copy-revert: 1500ms;
+  --copy-ease: var(--ease-smooth-out);
+
+  /* Tabs (16-tabs-sliding) */
+  --tabs-dur: var(--motion-slide);
+  --tabs-ease: var(--motion-ease);
+
+  /* Botón con loading (40-button-loading) */
+  --loading-btn-swap: 200ms;
+  --loading-btn-blur: var(--blur-small);
+  --loading-btn-scale-from: 0.6;
+  --loading-btn-spin: 700ms;
+  --loading-btn-delay: 300ms;
+  --loading-btn-min: 500ms;
+  --loading-btn-ease: var(--ease-in-out);
+
+  /* Error shake (12-error-state-shake) */
+  --shake-distance: var(--distance-small);
+  --shake-overshoot: 4px;
+  --shake-dur-a: var(--duration-micro);
+  --shake-dur-b: 60ms;
+  --shake-ease: var(--ease-smooth-out);
+  --revert-hold: 3000ms;
+  --revert-dur: 280ms;
+
+  /* Cambio sutil de valor (36-number-subtle-change) */
+  --subtle-dur: 455ms;
+  --subtle-distance: 0.14em;
+  --subtle-blur: 0.042em;
+  --subtle-ease: var(--ease-smooth-out);
+}
+
+/* ============================================================
+   06 · Modal open / close
+   ============================================================ */
+.os-dialog {
+  opacity: 0;
+  transition: opacity var(--modal-close-dur) var(--modal-ease);
+}
+.os-dialog .os-dialog__window {
+  transform-origin: center;
+  transform: scale(var(--modal-scale));
+  opacity: 0;
+  transition:
+    transform var(--modal-close-dur) var(--modal-ease),
+    opacity var(--modal-close-dur) var(--modal-ease);
+  will-change: transform, opacity;
+}
+.os-dialog.is-open {
+  opacity: 1;
+  transition-duration: var(--modal-open-dur);
+}
+.os-dialog.is-open .os-dialog__window {
+  transform: scale(1);
+  opacity: 1;
+  transition-duration: var(--modal-open-dur);
+}
+.os-dialog.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: var(--modal-close-dur);
+}
+.os-dialog.is-closing .os-dialog__window {
+  transform: scale(var(--modal-scale));
+  opacity: 0;
+  transition-duration: var(--modal-close-dur);
+}
+
+/* ============================================================
+   22 · Toast open / close
+   ============================================================ */
+.os-toast {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+  filter: blur(var(--toast-blur));
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  transition:
+    opacity var(--toast-close) var(--toast-ease),
+    transform var(--toast-close) var(--toast-ease),
+    filter var(--toast-close) var(--toast-ease),
+    visibility 0s linear var(--toast-close);
+}
+.os-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+  transition:
+    opacity var(--toast-open) var(--toast-ease),
+    transform var(--toast-open) var(--toast-ease),
+    filter var(--toast-open) var(--toast-ease),
+    visibility 0s linear 0s;
+}
+
+/* ============================================================
+   39 · Button press and hover
+   ============================================================ */
+.os-btn,
+.os-cta,
+.sim-device-btn,
+.sim-symptom-btn,
+.os-dialog__close {
+  transition:
+    scale var(--press-release) var(--press-ease),
+    background-color var(--press-hover-out) ease,
+    color var(--press-hover-out) ease,
+    border-color var(--press-hover-out) ease,
+    box-shadow var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .os-btn:hover,
+  .os-cta:hover,
+  .sim-device-btn:hover,
+  .sim-symptom-btn:hover,
+  .os-dialog__close:hover {
+    transition-duration:
+      var(--press-release),
+      var(--press-hover-in),
+      var(--press-hover-in),
+      var(--press-hover-in),
+      var(--press-hover-in);
+  }
+}
+.os-btn:active,
+.os-cta:active,
+.sim-device-btn:active,
+.sim-symptom-btn:active {
+  scale: var(--press-scale);
+}
+.os-dialog__close:active {
+  scale: var(--press-icon-scale);
+}
+
+/* ============================================================
+   53 · Copy to clipboard (icono → check en el botón pulsado)
+   ============================================================ */
+.os-btn > .os-icon,
+.os-footer__links button > .os-icon {
+  transition:
+    opacity var(--copy-dur) var(--copy-ease),
+    transform var(--copy-dur) var(--copy-ease),
+    filter var(--copy-dur) var(--copy-ease);
+}
+.is-copied > .os-icon {
+  opacity: 0;
+  transform: scale(var(--copy-scale));
+  filter: blur(var(--copy-blur));
+}
+.is-copied::after {
+  content: "\2713";
+  display: inline-block;
+  animation: t-copy-check-in var(--copy-dur) var(--copy-ease) both;
+}
+@keyframes t-copy-check-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--copy-scale));
+    filter: blur(var(--copy-blur));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ============================================================
+   16 · Tabs sliding (píldora activa del laboratorio web)
+   ============================================================ */
+.os-tabs {
+  position: relative;
+}
+.os-tabs .t-tabs-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 0;
+  background: #fff;
+  border: 1px solid var(--ps-line-strong);
+  border-radius: var(--ps-radius);
+  box-shadow: inset 0 -2px 0 var(--ps-blue);
+  pointer-events: none;
+  will-change: transform, width, height;
+  transition:
+    transform var(--tabs-dur) var(--tabs-ease),
+    width var(--tabs-dur) var(--tabs-ease),
+    height var(--tabs-dur) var(--tabs-ease);
+}
+.os-tabs[data-state="before"] .t-tabs-pill {
+  box-shadow: inset 0 -2px 0 var(--ps-red);
+}
+.os-tabs .os-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transition: color var(--tabs-dur) var(--tabs-ease);
+}
+.os-tabs .os-tab:hover {
+  background: transparent;
+}
+.os-tabs .os-tab.is-active,
+.os-tabs .os-tab[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.os-tabs #btn-lab-before.is-active,
+.os-tabs #btn-lab-before[aria-pressed="true"] {
+  box-shadow: none;
+}
+
+/* ============================================================
+   40 · Button loading (submit del formulario de contacto)
+   ============================================================ */
+.t-loading-btn {
+  position: relative;
+}
+.t-loading-btn-label,
+.t-loading-btn-icon {
+  transition:
+    opacity var(--loading-btn-swap) var(--loading-btn-ease),
+    scale var(--loading-btn-swap) var(--loading-btn-ease),
+    filter var(--loading-btn-swap) var(--loading-btn-ease);
+}
+.t-loading-btn-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  scale: var(--loading-btn-scale-from);
+  filter: blur(var(--loading-btn-blur));
+  pointer-events: none;
+}
+.t-loading-btn[data-state="loading"] .t-loading-btn-label,
+.t-loading-btn[data-state="done"] .t-loading-btn-label {
+  opacity: 0;
+  scale: var(--loading-btn-scale-from);
+  filter: blur(var(--loading-btn-blur));
+}
+.t-loading-btn[data-state="loading"] .t-loading-btn-spin,
+.t-loading-btn[data-state="done"] .t-loading-btn-done {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+.t-loading-btn[aria-busy="true"] {
+  cursor: progress;
+}
+.t-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: t-spinner-spin var(--loading-btn-spin) var(--ease-linear) infinite;
+}
+@keyframes t-spinner-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ============================================================
+   12 · Error state shake (campos inválidos del modal)
+   ============================================================ */
+.os-input,
+.os-select,
+.os-textarea {
+  transition:
+    border-color var(--duration-quick) ease-out,
+    box-shadow var(--duration-quick) ease-out;
+  will-change: transform;
+}
+.os-input.is-error,
+.os-select.is-error,
+.os-textarea.is-error {
+  border-color: var(--ps-red);
+  box-shadow: 0 0 0 1px var(--ps-red);
+  transition:
+    border-color var(--revert-dur) ease-out,
+    box-shadow var(--revert-dur) ease-out;
+}
+.os-input.is-shaking,
+.os-select.is-shaking,
+.os-textarea.is-shaking {
+  animation: t-input-shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear;
+}
+@keyframes t-input-shake {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: var(--shake-ease);
+  }
+  28.57% {
+    transform: translateX(var(--shake-distance));
+    animation-timing-function: var(--shake-ease);
+  }
+  57.14% {
+    transform: translateX(calc(var(--shake-distance) * -1));
+    animation-timing-function: var(--shake-ease);
+  }
+  78.57% {
+    transform: translateX(var(--shake-overshoot));
+    animation-timing-function: var(--shake-ease);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ============================================================
+   18 · Texts reveal (secciones .reveal tokenizadas)
+   ============================================================ */
+html.js .reveal {
+  transition:
+    opacity var(--duration-fast) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-smooth-out),
+    filter var(--duration-fast) var(--ease-smooth-out);
+}
+html.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(var(--distance-medium));
+  filter: blur(var(--blur-small));
+}
+
+/* ============================================================
+   36 · Cambio sutil de valor (simulador de diagnóstico)
+   ============================================================ */
+.t-value-swap {
+  animation: t-value-in var(--subtle-dur) var(--subtle-ease) both;
+}
+@keyframes t-value-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-micro));
+    filter: blur(var(--blur-small));
+  }
+}
+
+/* ============================================================
+   09 · Icon swap / pop del check en selección del simulador
+   ============================================================ */
+.sim-device-btn.is-selected::after,
+.sim-symptom-btn.is-selected::after,
+.sim-device-btn[aria-pressed="true"]::after,
+.sim-symptom-btn[aria-pressed="true"]::after {
+  animation: t-check-pop var(--duration-fast) var(--motion-ease-pop) both;
+}
+@keyframes t-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+    filter: blur(var(--blur-small));
+  }
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .os-dialog,
+  .os-dialog .os-dialog__window,
+  .os-toast,
+  .os-btn,
+  .os-cta,
+  .sim-device-btn,
+  .sim-symptom-btn,
+  .os-dialog__close,
+  .os-tabs .t-tabs-pill,
+  .os-tabs .os-tab,
+  .t-loading-btn-label,
+  .t-loading-btn-icon,
+  html.js .reveal {
+    transition: none !important;
+  }
+  .os-btn:active,
+  .os-cta:active,
+  .sim-device-btn:active,
+  .sim-symptom-btn:active,
+  .os-dialog__close:active {
+    scale: none !important;
+  }
+  .t-loading-btn-label,
+  .t-loading-btn-icon,
+  .is-copied > .os-icon {
+    scale: none !important;
+    filter: none !important;
+  }
+  .t-value-swap,
+  .os-input.is-shaking,
+  .os-select.is-shaking,
+  .os-textarea.is-shaking,
+  .sim-device-btn.is-selected::after,
+  .sim-symptom-btn.is-selected::after,
+  .is-copied::after {
+    animation: none !important;
+  }
+  html.js .reveal:not(.is-visible) {
+    filter: none !important;
+  }
+}

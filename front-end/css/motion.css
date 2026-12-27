@@ -1,0 +1,85 @@
+/* ============================================================
+   Punto Silicio OS — Motion tokens (transitions.dev)
+   Escala primitiva (transitions-polish/_root.css) + capa
+   semántica (--motion-*, transitions-ds/_tokens.css).
+   Requiere tokens.css. Se carga después de retro-os.css.
+   ============================================================ */
+
+:root {
+  /* ── Duraciones ─────────────────────────────────────────── */
+  --duration-stagger: 40ms;  /* offset por elemento en stagger */
+  --duration-micro: 80ms;    /* press, shake (segmento), stagger grande */
+  --duration-quick: 150ms;   /* cierre de modal/dropdown, swap de texto, tooltip */
+  --duration-fast: 250ms;    /* swap de icono, apertura modal/dropdown, tabs, page slide */
+  --duration-medium: 350ms;  /* cierre de panel, cierre de toast */
+  --duration-slow: 400ms;    /* apertura de panel, reveal de skeleton/input clear */
+  --duration-very-slow: 500ms; /* momentos de énfasis, badge, text reveal, success check */
+
+  /* ── Easing ─────────────────────────────────────────────── */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+
+  /* ── Distancias ─────────────────────────────────────────── */
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --distance-large: 30px;
+
+  /* ── Escalas ────────────────────────────────────────────── */
+  --scale-large: 0.96;  /* modal */
+  --scale-medium: 0.97; /* dropdown */
+  --scale-small: 0.98;  /* tooltip */
+  --scale-tiny: 0.99;   /* dropdown close */
+
+  /* ── Blur ───────────────────────────────────────────────── */
+  --blur-small: 2px;
+  --blur-medium: 3px;
+  --blur-large: 8px;
+
+  /* ── Tokens semánticos (por intención) ──────────────────── */
+  /* Puntero */
+  --motion-hover-in: 120ms;
+  --motion-hover-out: 200ms;
+  --motion-press: var(--duration-micro);
+  --motion-release: var(--duration-quick);
+  --motion-press-scale: 0.97;
+  --motion-press-scale-icon: 0.95;
+
+  /* Superficies */
+  --motion-overlay-enter: var(--duration-fast);
+  --motion-overlay-exit: var(--duration-quick);
+  --motion-toast-enter: var(--duration-medium);
+  --motion-toast-exit: var(--duration-fast);
+
+  /* Cambios en sitio */
+  --motion-swap: var(--duration-quick);
+  --motion-swap-icon: var(--duration-fast);
+  --motion-slide: var(--duration-fast);
+
+  /* Feedback */
+  --motion-indicator-in: var(--duration-quick);
+  --motion-indicator-out: 100ms;
+
+  /* Easing, distancia, blur semánticos */
+  --motion-ease: var(--ease-smooth-out);
+  --motion-ease-exit: var(--motion-ease);
+  --motion-ease-swap: var(--ease-in-out);
+  --motion-ease-pop: var(--ease-bounce);
+  --motion-distance-enter: var(--distance-micro);
+  --motion-blur-swap: var(--blur-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-press-scale: 1;
+    --motion-press-scale-icon: 1;
+    --motion-distance-enter: 0px;
+    --motion-blur-swap: 0px;
+    --motion-ease-pop: var(--motion-ease);
+  }
+}
