@@ -35,3 +35,6 @@ supabase/.temp/
 
 .vercel
 .env*
+
+# App Android (Capacitor)
+admin-app/android/
