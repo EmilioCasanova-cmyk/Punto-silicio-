@@ -24,6 +24,8 @@
   <link rel="preload" href="../fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/retro-os.css">
+  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/transitions.css">
 </head>
 <body>
   <!-- shortcut: copia de imgs/iconos.svg; sin build, actualizar ambos a mano -->
@@ -164,7 +166,7 @@
         <a class="os-nav__link" href="web.html#laboratorio-web">Reparador Web</a>
       </nav>
       <div class="os-menubar__actions">
-        <button type="button" class="os-btn os-btn--secondary os-copy-btn" onclick="copyInstagram()">
+        <button type="button" class="os-btn os-btn--secondary os-copy-btn" onclick="copyInstagram(this)">
           <svg class="os-icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
           <span>Copiar @punto.silicio.la.cruz</span>
         </button>
@@ -461,7 +463,7 @@
               <button type="button" class="os-btn os-btn--primary" onclick="sendDiagnosticToModal()">
                 <svg class="os-icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg><span>Enviar al formulario</span>
               </button>
-              <button type="button" class="os-btn os-btn--secondary" onclick="copyDiagnosticMessage()">
+              <button type="button" class="os-btn os-btn--secondary" onclick="copyDiagnosticMessage(this)">
                 <svg class="os-icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span>Copiar mensaje</span>
               </button>
             </div>
@@ -546,7 +548,7 @@
           <h2 class="os-footer__heading">Canales</h2>
           <ul class="os-footer__links">
             <li><a href="https://instagram.com/punto.silicio.la.cruz" target="_blank" rel="noopener"><svg class="os-icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>@punto.silicio.la.cruz</a></li>
-            <li><button type="button" onclick="copyInstagram()"><svg class="os-icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copiar usuario</button></li>
+            <li><button type="button" onclick="copyInstagram(this)"><svg class="os-icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copiar usuario</button></li>
             <li><a href="taller.html">División Técnica</a></li>
             <li><a href="web.html">Estudio Web</a></li>
           </ul>
@@ -607,7 +609,7 @@
             <textarea class="os-textarea" id="modal-details" name="mensaje" rows="3" required minlength="5" placeholder="Cuéntanos el modelo de tu laptop o PC, la cantidad de equipos de tu empresa o la falla que presenta…"></textarea>
           </div>
           <div class="os-field os-field--full os-actions">
-            <button type="submit" class="os-btn os-btn--primary">Generar solicitud</button>
+            <button type="submit" class="os-btn os-btn--primary t-loading-btn" data-state="idle"><span class="t-loading-btn-label">Generar solicitud</span><span class="t-loading-btn-icon t-loading-btn-spin" aria-hidden="true"><span class="t-spinner"></span></span><span class="t-loading-btn-icon t-loading-btn-done" aria-hidden="true"><svg class="os-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></button>
           </div>
         </form>
         <div id="modal-output-box" class="os-output hidden">
@@ -616,7 +618,7 @@
             <pre id="modal-summary-text"></pre>
           </div>
           <div class="os-actions">
-            <button type="button" class="os-btn os-btn--primary" onclick="copyModalSummary()">Copiar texto</button>
+            <button type="button" class="os-btn os-btn--primary" onclick="copyModalSummary(this)">Copiar texto</button>
             <a class="os-btn os-btn--secondary" href="https://instagram.com/punto.silicio.la.cruz" target="_blank" rel="noopener">Ir a Instagram</a>
           </div>
         </div>

@@ -13,6 +13,115 @@ function prefersReducedMotion() {
   );
 }
 
+// --- Utilidades de motion (transitions.dev) -------------------------
+const MOTION_MODAL_CLOSE_MS = 160;
+
+function openDialog(modal) {
+  if (!modal || !modal.classList) return;
+  if (modal._closeTimer) {
+    clearTimeout(modal._closeTimer);
+    modal._closeTimer = null;
+  }
+  modal.classList.remove('hidden', 'is-closing');
+  modal.classList.add('flex');
+  void modal.offsetWidth;
+  modal.classList.add('is-open');
+}
+
+function closeDialog(modal, afterClose) {
+  if (!modal || !modal.classList) {
+    afterClose?.();
+    return;
+  }
+  const finish = () => {
+    modal.classList.remove('is-open', 'is-closing', 'flex');
+    modal.classList.add('hidden');
+    afterClose?.();
+  };
+  if (modal.classList.contains('hidden')) {
+    afterClose?.();
+    return;
+  }
+  if (prefersReducedMotion()) {
+    finish();
+    return;
+  }
+  modal.classList.remove('is-open');
+  modal.classList.add('is-closing');
+  if (modal._closeTimer) clearTimeout(modal._closeTimer);
+  modal._closeTimer = setTimeout(() => {
+    modal._closeTimer = null;
+    finish();
+  }, MOTION_MODAL_CLOSE_MS);
+}
+
+function shakeField(el) {
+  if (!el || !el.classList) return;
+  el.classList.add('is-error');
+  el.classList.remove('is-shaking');
+  void el.offsetWidth;
+  el.classList.add('is-shaking');
+  clearTimeout(el._shakeTimer);
+  el._shakeTimer = setTimeout(() => el.classList.remove('is-shaking'), 320);
+  clearTimeout(el._errorTimer);
+  el._errorTimer = setTimeout(() => el.classList.remove('is-error'), 3000);
+}
+
+function clearFieldError(el) {
+  if (!el || !el.classList) return;
+  clearTimeout(el._errorTimer);
+  clearTimeout(el._shakeTimer);
+  el.classList.remove('is-error', 'is-shaking');
+}
+
+function pulseValue(el) {
+  if (!el || !el.classList || prefersReducedMotion()) return;
+  el.classList.remove('t-value-swap');
+  void el.offsetWidth;
+  el.classList.add('t-value-swap');
+}
+
+function markCopied(btn) {
+  if (!btn || !btn.classList) return;
+  btn.classList.add('is-copied');
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => btn.classList.remove('is-copied'), 1500);
+}
+
+function setSubmitLoading(btn, state) {
+  if (!btn) return;
+  if (btn.dataset) btn.dataset.state = state;
+  if (btn.setAttribute) {
+    btn.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
+  }
+}
+
+function positionTabPill(bar, animate = true) {
+  if (!bar || typeof bar.querySelector !== 'function') return;
+  const pill = bar.querySelector('.t-tabs-pill');
+  const active =
+    bar.querySelector('.os-tab.is-active') ||
+    bar.querySelector('.os-tab[aria-pressed="true"]');
+  if (!pill || !active || typeof bar.getBoundingClientRect !== 'function') return;
+  const barRect = bar.getBoundingClientRect();
+  const tabRect = active.getBoundingClientRect();
+  const x = tabRect.left - barRect.left - (bar.clientLeft || 0);
+  const y = tabRect.top - barRect.top - (bar.clientTop || 0);
+  if (!animate || prefersReducedMotion()) {
+    const prev = pill.style.transition;
+    pill.style.transition = 'none';
+    pill.style.transform = `translate(${x}px, ${y}px)`;
+    pill.style.width = `${tabRect.width}px`;
+    pill.style.height = `${tabRect.height}px`;
+    void pill.offsetWidth;
+    pill.style.transition = prev;
+  } else {
+    pill.style.transform = `translate(${x}px, ${y}px)`;
+    pill.style.width = `${tabRect.width}px`;
+    pill.style.height = `${tabRect.height}px`;
+  }
+}
+
 function petReact(el, alt = false) {
   if (!el || !el.classList || prefersReducedMotion()) return;
   clearTimeout(el._petTimer);
@@ -99,9 +208,19 @@ function initApp() {
     });
   }
   document.addEventListener('keydown', onDocumentKeydown);
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
+  ['modal-name', 'modal-contact', 'modal-details'].forEach((id) => {
+    const field = document.getElementById(id);
+    field?.addEventListener?.('input', () => clearFieldError(field));
+  });
 
   updateDiagnosticOutput();
-  setWebLabState('after');
+  setWebLabState('after', false);
+  const tabBar = document.querySelector?.('.os-tabs');
+  if (tabBar) {
+    window.addEventListener?.('resize', () => positionTabPill(tabBar, false));
+  }
   initReveal();
 }
 
@@ -206,18 +325,24 @@ function updateDiagnosticOutput() {
   const planTitle = document.getElementById('sim-plan-title');
   if (!planTitle) return;
   const data = diagnosticRules[simState.symptom][simState.device];
+  const priceEl = document.getElementById('sim-plan-price');
+  const timeEl = document.getElementById('sim-time-badge');
+  const descEl = document.getElementById('sim-plan-desc');
+  const msgEl = document.getElementById('sim-ready-message');
+  const changed = planTitle.textContent !== data.title;
   planTitle.textContent = data.title;
-  document.getElementById('sim-plan-price').textContent = data.price;
-  document.getElementById('sim-time-badge').textContent = data.time;
-  document.getElementById('sim-plan-desc').textContent = data.desc;
-  document.getElementById('sim-ready-message').textContent = `"${data.msg}"`;
+  if (priceEl) priceEl.textContent = data.price;
+  if (timeEl) timeEl.textContent = data.time;
+  if (descEl) descEl.textContent = data.desc;
+  if (msgEl) msgEl.textContent = `"${data.msg}"`;
+  if (changed) [planTitle, priceEl, timeEl, descEl, msgEl].forEach(pulseValue);
   petReact(document.querySelector?.('.os-sim__mascot'), simPetAlt);
   simPetAlt = !simPetAlt;
 }
 
-function copyDiagnosticMessage() {
+function copyDiagnosticMessage(btn) {
   const text = document.getElementById('sim-ready-message').textContent.replace(/^"|"$/g, '');
-  copyTextToClipboard(text, 'Diagnóstico copiado. ¡Pégalo en nuestro Instagram!');
+  copyTextToClipboard(text, 'Diagnóstico copiado. ¡Pégalo en nuestro Instagram!', btn);
 }
 
 function sendDiagnosticToModal() {
@@ -289,7 +414,7 @@ const LAB_CODE_AFTER_HTML = `
   </div>
 `;
 
-function setWebLabState(state) {
+function setWebLabState(state, animate = true) {
   const before = state === 'before';
   const btnBefore = document.getElementById('btn-lab-before');
   const btnAfter = document.getElementById('btn-lab-after');
@@ -325,6 +450,12 @@ function setWebLabState(state) {
     : '<span class="lab-score-num">99</span><span class="lab-score-label">Score</span>';
   canvas.innerHTML = before ? LAB_BEFORE_HTML : LAB_AFTER_HTML;
   code.innerHTML = before ? LAB_CODE_BEFORE_HTML : LAB_CODE_AFTER_HTML;
+
+  const tabBar = btnBefore.closest?.('.os-tabs') || btnBefore.parentElement;
+  if (tabBar) {
+    if (tabBar.dataset) tabBar.dataset.state = before ? 'before' : 'after';
+    positionTabPill(tabBar, animate);
+  }
 
   petReact(document.querySelector?.('#laboratorio-web .os-mascot'), before);
 }
@@ -365,18 +496,16 @@ function openContactModal(preselectedService = 'Consulta General', prefilledDeta
   }
 
   contactModalOpener = document.activeElement ?? null;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  openDialog(modal);
   document.getElementById('modal-name')?.focus?.();
 }
 
 function closeContactModal() {
   const modal = document.getElementById('contact-modal');
   if (!modal) return;
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-  contactModalOpener?.focus?.();
+  const opener = contactModalOpener;
   contactModalOpener = null;
+  closeDialog(modal, () => opener?.focus?.());
 }
 
 let isSubmittingContacto = false;
@@ -393,6 +522,9 @@ async function handleFormGenerate(event) {
   const details = document.getElementById('modal-details').value.trim();
 
   if (name.length < 2 || contact.length < 5 || details.length < 5) {
+    if (name.length < 2) shakeField(document.getElementById('modal-name'));
+    if (contact.length < 5) shakeField(document.getElementById('modal-contact'));
+    if (details.length < 5) shakeField(document.getElementById('modal-details'));
     showToast('Completa nombre (mín. 2), contacto (mín. 5) y detalle (mín. 5)');
     return;
   }
@@ -405,6 +537,10 @@ async function handleFormGenerate(event) {
 
   if (window.submitSolicitudContacto) {
     isSubmittingContacto = true;
+    const submitBtn =
+      document.querySelector?.('#contact-form button[type="submit"]') || null;
+    setSubmitLoading(submitBtn, 'loading');
+    let succeeded = false;
     try {
       const page = window.location.pathname.includes('taller')
         ? 'taller'
@@ -420,6 +556,7 @@ async function handleFormGenerate(event) {
         mensaje: details,
       });
       if (result?.ok) {
+        succeeded = true;
         showActionModal({
           title: 'Solicitud enviada',
           message: 'Tu solicitud fue enviada.',
@@ -427,6 +564,7 @@ async function handleFormGenerate(event) {
           ok: true,
         });
       } else if (result?.skipped) {
+        succeeded = true;
         showActionModal({
           title: 'Resumen copiado',
           message: 'El registro en servidor no está activo; envíanos el resumen por Instagram.',
@@ -450,20 +588,32 @@ async function handleFormGenerate(event) {
       });
     } finally {
       isSubmittingContacto = false;
+      if (submitBtn) {
+        if (succeeded) {
+          setSubmitLoading(submitBtn, 'done');
+          clearTimeout(submitBtn._doneTimer);
+          submitBtn._doneTimer = setTimeout(
+            () => setSubmitLoading(submitBtn, 'idle'),
+            1100,
+          );
+        } else {
+          setSubmitLoading(submitBtn, 'idle');
+        }
+      }
     }
   }
 }
 
-function copyModalSummary() {
+function copyModalSummary(btn) {
   const summary = document.getElementById('modal-summary-text').textContent;
-  copyTextToClipboard(summary, 'Resumen copiado. ¡Pégalo en nuestro Instagram!');
+  copyTextToClipboard(summary, 'Resumen copiado. ¡Pégalo en nuestro Instagram!', btn);
 }
 
-function copyInstagram() {
-  copyTextToClipboard('@punto.silicio.la.cruz', 'Usuario @punto.silicio.la.cruz copiado');
+function copyInstagram(btn) {
+  copyTextToClipboard('@punto.silicio.la.cruz', 'Usuario @punto.silicio.la.cruz copiado', btn);
 }
 
-function copyTextToClipboard(text, successMsg) {
+function copyTextToClipboard(text, successMsg, btn) {
   const textarea = document.createElement('textarea');
   textarea.value = text;
   textarea.style.position = 'fixed';
@@ -473,6 +623,7 @@ function copyTextToClipboard(text, successMsg) {
   try {
     document.execCommand('copy');
     showToast(successMsg);
+    markCopied(btn);
   } catch (err) {
     showToast('No se pudo copiar automáticamente');
   }
@@ -507,10 +658,9 @@ function formatHttpStatusLabel(httpStatus) {
 function closeActionModal() {
   const modal = document.getElementById('action-status-modal');
   if (!modal) return;
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-  actionModalOpener?.focus?.();
+  const opener = actionModalOpener;
   actionModalOpener = null;
+  closeDialog(modal, () => opener?.focus?.());
 }
 
 function buildActionModal() {
@@ -600,8 +750,7 @@ function showActionModal({ title, message, httpStatus, ok }) {
   document.getElementById('action-status-message').textContent = message;
 
   actionModalOpener = document.activeElement ?? null;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  openDialog(modal);
 
   const focusTarget = modal.querySelector?.('[data-action-close]');
   focusTarget?.focus?.();
